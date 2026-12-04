@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Crazy Show: Storm Night</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f0b2a;color:#f2f0ff;font-family:system-ui,"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#171139;border-bottom:1px solid #ffffff22;position:sticky;top:0;z-index:5}
+.brand{font-weight:800}
+.sp{flex:1}
+.pill{background:#ffffff14;border-radius:99px;padding:5px 11px;font-size:.85rem;color:#c9c4e6}
+.pill b{color:#fff}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #ffffff2e;background:#ffffff12;color:#fff;padding:8px 12px}
+button:hover{background:#ffffff22}
+.primary{border:0;background:#ff4d8d;font-weight:700}
+.gold{border:0;background:#ffd166;color:#33260a;font-weight:700}
+.big{font-size:1.05rem;padding:12px 20px}
+main{max-width:900px;margin:auto;padding:20px 14px 70px}
+.panel{background:#1b1543;border:1px solid #ffffff22;border-radius:16px;padding:18px;margin:14px 0}
+h1{font-size:2rem;margin:8px 0}
+h2{font-size:1.3rem;margin:6px 0}
+h3{font-size:1rem;margin:4px 0}
+.tag{color:#ffd166;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.say{background:#fff;color:#241b43;border-radius:12px;padding:12px 14px;margin:10px 0}
+.say b{color:#d92d73;display:block;font-size:.7rem;letter-spacing:.1em}
+.say p{margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.card{background:#ffffff0e;border:1px solid #ffffff26;border-radius:14px;padding:12px;text-align:left;color:#fff}
+.card .f{font-size:2.2rem}
+.card p{margin:4px 0;font-size:.9rem;color:#d6d2ea}
+.card.sel{border-color:#ffd166;background:#ffd16622}
+.q{font-size:1.1rem;font-weight:700;line-height:1.5;margin:12px 0}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:11px 13px}
+.opt.bad{border-color:#ff5d73;background:#ff5d7326}
+.opt.good{border-color:#39e6a3;background:#39e6a326}
+input[type=text]{width:100%;max-width:460px;padding:11px;border-radius:10px;border:2px solid #ffffff30;background:#0f0b2a;color:#fff;font:inherit}
+input[type=text]:focus{outline:none;border-color:#55dcf5}
+textarea{width:100%;min-height:70px;padding:10px;border-radius:10px;border:2px solid #ffffff30;background:#0f0b2a;color:#fff;font:inherit;line-height:1.5}
+textarea:focus{outline:none;border-color:#55dcf5}
+textarea:disabled{opacity:.8;border-color:#39e6a3}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.msg{border-radius:10px;padding:10px 12px;margin-top:12px;font-weight:600}
+.msg.bad{background:#ff5d7320;border:1px solid #ff5d73;color:#ffc4ce}
+.msg.good{background:#39e6a320;border:1px solid #39e6a3;color:#b6ffe4}
+.hints{color:#ffc4ce;padding-left:18px;margin:8px 0 0;font-size:.92rem}
+.bar{height:12px;background:#ffffff1c;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:#39e6a3}
+.bar i.over{background:#ff5d73}
+.dots{display:flex;gap:5px;margin:8px 0}
+.dots i{height:6px;flex:1;border-radius:9px;background:#ffffff22}
+.dots i.on{background:#ffd166}
+.tiny{font-size:.82rem;color:#b7b2d4}
+.center{text-align:center}
+.bit{position:fixed;top:-12px;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:40;animation:drop 2.4s linear forwards}
+@keyframes drop{to{transform:translateY(105vh) rotate(600deg);opacity:.2}}
+#modal{position:fixed;inset:0;background:#050312ee;display:none;align-items:center;justify-content:center;padding:14px;z-index:30}
+#modal.show{display:flex}
+.box{background:#1b1543;border:1px solid #ffffff2e;border-radius:16px;padding:16px;width:min(700px,100%);max-height:88vh;overflow:auto}
+.box textarea{height:280px;font-family:monospace;font-size:.78rem;white-space:pre}
+#errbox{display:none;background:#7a1030;color:#fff;padding:12px;font-family:monospace;font-size:.85rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div id="errbox"></div>
+
+<header>
+ <span class="brand">🎙️ The Crazy Show</span>
+ <span class="pill" id="who">Storm Night</span>
+ <span class="sp"></span>
+ <span class="pill">⭐ <b id="score">0</b></span>
+ <span class="pill">⏱ <b id="clock">0:00</b></span>
+ <button onclick="openReport()">📤 Report</button>
+ <button onclick="resetAll()">↺</button>
+</header>
+
+<main id="app"></main>
+
+<div id="modal">
+ <div class="box">
+  <h2>📤 Teacher report</h2>
+  <p class="tiny">Copy this and send it to your teacher.</p>
+  <textarea id="report" readonly></textarea>
+  <div class="row">
+   <button class="primary" onclick="copyReport()">Copy</button>
+   <button onclick="downloadReport()">Download</button>
+   <button onclick="closeReport()">Close</button>
+   <span id="copystat" class="tiny"></span>
+  </div>
+ </div>
+</div>
+
+<noscript><p style="padding:20px">This page needs JavaScript turned on.</p></noscript>
+
+<script>
+"use strict";
+
+/* ---------- data ---------- */
+
+var MON = {
+ blob:{name:"Blob",icon:"🧌",tall:3,fast:10,cups:1,scary:1},
+ zip:{name:"Zip",icon:"🐸",tall:1,fast:40,cups:4,scary:2},
+ boo:{name:"Boo",icon:"👻",tall:2,fast:20,cups:2,scary:5}
+};
+
+var PLAYS = [
+ {type:"type",icon:"🏁",title:"The race",
+  say:"Zip and Blob had a race. Help me tell everyone.",
+  q:"Zip is ___ than Blob. (fast)",
+  answers:["faster"],
+  hint:"Fast is short: fast becomes faster.",
+  fact:"Zip is faster than Blob."},
+
+ {type:"choice",icon:"📏",title:"The tall test",
+  say:"Blob is 3 m tall. Boo is 2 m tall. Which line is true?",
+  q:"Choose the true line.",
+  options:["Boo is taller than Blob.","Blob is not as tall as Boo.","Blob is taller than Boo."],
+  answer:2,
+  hint:"3 m is more than 2 m.",
+  fact:"Blob is taller than Boo."},
+
+ {type:"type",icon:"😱",title:"The scary test",
+  say:"The monsters are making scary faces.",
+  q:"Boo is ___ ___ of all. (scary)",
+  answers:["the scariest"],
+  hint:"Use the. With scary, y becomes i: scariest.",
+  fact:"Boo is the scariest of all."},
+
+ {type:"choice",icon:"🏆",title:"The cup table",
+  say:"Look at the cups. Blob has 1, Zip has 4 and Boo has 2.",
+  q:"Which line about Zip and Boo is true?",
+  options:["Boo has more cups than Zip.","Zip has fewer cups than Boo.","Zip has more cups than Boo."],
+  answer:2,
+  hint:"4 is more than 2.",
+  fact:"Zip has more cups than Boo."},
+
+ {type:"type",icon:"🚪",title:"The little door",hard:true,
+  say:"Zip is 1 m. Boo is 2 m. This one is a little harder.",
+  q:"Zip ___ ___ ___ ___ Boo.",
+  answers:["is not as tall as","isnt as tall as"],
+  hint:"Use: is not as tall as.",
+  fact:"Zip is not as tall as Boo."},
+
+ {type:"type",icon:"🦒",title:"Who gets the cup",
+  say:"Blob is 3 m tall. No monster is taller.",
+  q:"Blob is ___ ___.",
+  answers:["the tallest"],
+  hint:"Use the plus tall plus est.",
+  fact:"Blob is the tallest."},
+
+ {type:"type",icon:"🕳️",title:"The tiny tunnel",
+  say:"The tunnel is 80 cm high. Zip is 1 m tall.",
+  q:"Zip is ___ ___ to go under it. (tall)",
+  answers:["too tall"],
+  hint:"Too means more than is OK.",
+  fact:"Zip is too tall to go under it."},
+
+ {type:"choice",icon:"🏎️",title:"The red car",hard:true,
+  say:"Last one. Zip goes at 40 km/h. The red car goes at 60 km/h.",
+  q:"Choose the true line.",
+  options:["The red car is not as fast as Zip.","Zip is not as fast as the red car.","Zip is faster than the red car."],
+  answer:1,
+  hint:"60 is more than 40.",
+  fact:"Zip is not as fast as the red car."}
+];
+
+var ITEMS = [
+ {id:"boat",icon:"🛶",name:"Little boat",kg:4},
+ {id:"key",icon:"🗝️",name:"Key",kg:1},
+ {id:"torch",icon:"🔦",name:"Torch",kg:2},
+ {id:"cake",icon:"🍰",name:"Cake",kg:2},
+ {id:"drum",icon:"🥁",name:"Drum",kg:8},
+ {id:"brick",icon:"🧱",name:"Big brick",kg:9}
+];
+
+var ROUTES = [
+ {type:"choice",icon:"🌳",title:"A tree in the road",
+  say:"The van is 2.5 m high. The space under the tree is 2 m.",
+  q:"What is the problem?",
+  options:["The van is too tall to go under the tree.","The van is not tall enough to go under the tree.","The tree is too tall to go under the van."],
+  answer:0,
+  hint:"The van is bigger than the space.",
+  fact:"The van is too tall. You find another road."},
+
+ {type:"type",icon:"🚧",title:"Road closed",
+  say:"This road is closed. We must go back and find a new way.",
+  q:"We must ___ ___ and find a new way.",
+  answers:["turn back"],
+  hint:"The two words are turn and back.",
+  fact:"Turn back. Good choice."},
+
+ {type:"choice",icon:"⛽",title:"No petrol",
+  say:"The van has stopped.",
+  q:"We have ___ all the petrol.",
+  options:["looked after","used up","given off"],
+  answer:1,
+  hint:"It means we used all of it.",
+  fact:"We used up all the petrol. Lucky, there is a can in the van."},
+
+ {type:"type",icon:"🗺️",title:"A strange word",hard:true,
+  say:"You do not know a word on the map. Zed has a dictionary.",
+  q:"I do not know this word. I will ___ ___ ___ in my dictionary.",
+  answers:["look it up"],
+  hint:"Use look, it and up.",
+  fact:"Look it up. There it is, next to the station."}
+];
+
+var WRITES = [
+ {title:"1. The race",
+  prompt:"Zip goes at 40 km/h. Boo goes at 20 km/h. Write one true sentence with than.",
+  chips:["Zip is","Boo is","faster than","slower than","not as fast as","."]},
+ {title:"2. The cup for Boo",
+  prompt:"Boo wins the Scary Cup. Write one sentence with the plus the est form.",
+  chips:["Boo is","the","scary","scariest","of all","."]},
+ {title:"3. Blob and the door",
+  prompt:"The door is 2 m high. Blob is 3 m tall. Write one sentence with too.",
+  chips:["Blob is","too","tall","to go","through the door","."]}
+];
+
+var WRITE_ANSWERS = [
+ "Zip is faster than Boo.",
+ "Boo is the scariest.",
+ "Blob is too tall to go through the door."
+];
+
+/* ---------- state ---------- */
+
+var KEY = "crazyShowV6";
+var SCREENS = ["intro","games","van","write","end"];
+
+var S = {
+ name:"", started:"", seconds:0, score:0,
+ screen:"intro", play:0, bag:[], stage:0,
+ msg:"", kind:"", bonus:false, t:{}
+};
+
+function save(){
+ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+
+function load(){
+ var raw = null;
+ try{ raw = localStorage.getItem(KEY); }catch(e){ raw = null; }
+ if(!raw) return;
+ var o = null;
+ try{ o = JSON.parse(raw); }catch(e){ return; }
+ if(!o || typeof o !== "object") return;
+
+ if(typeof o.name === "string") S.name = o.name;
+ if(typeof o.started === "string") S.started = o.started;
+ if(typeof o.seconds === "number") S.seconds = o.seconds;
+ if(typeof o.score === "number") S.score = o.score;
+ if(typeof o.bonus === "boolean") S.bonus = o.bonus;
+ if(typeof o.screen === "string" && SCREENS.indexOf(o.screen) >= 0) S.screen = o.screen;
+ if(typeof o.play === "number" && o.play >= 0 && o.play < PLAYS.length) S.play = o.play;
+ if(typeof o.stage === "number" && o.stage >= 0 && o.stage <= ROUTES.length + 1) S.stage = o.stage;
+ if(Array.isArray(o.bag)) S.bag = o.bag;
+ if(o.t && typeof o.t === "object") S.t = o.t;
+}
+
+function getT(id){
+ var d = S.t[id];
+ if(!d || typeof d !== "object"){
+  d = {};
+  S.t[id] = d;
+ }
+ if(typeof d.tries !== "number") d.tries = 0;
+ if(typeof d.wrong !== "number") d.wrong = 0;
+ if(typeof d.done !== "boolean") d.done = false;
+ if(typeof d.shown !== "boolean") d.shown = false;
+ if(typeof d.text !== "string") d.text = "";
+ if(!Array.isArray(d.hints)) d.hints = [];
+ if(!Array.isArray(d.bad)) d.bad = [];
+ if(!Array.isArray(d.problems)) d.problems = [];
+ return d;
+}
+
+/* ---------- helpers ---------- */
+
+function esc(s){
+ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function norm(s){
+ return String(s).toLowerCase()
+  .replace(/['\u2019]/g,"")
+  .replace(/[^a-z0-9 ]+/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function answerOK(list, text){
+ var v = norm(text);
+ for(var i = 0; i < list.length; i++){
+  if(norm(list[i]) === v) return true;
+ }
+ return false;
+}
+
+function fmt(n){
+ return Math.floor(n/60) + ":" + (n % 60 < 10 ? "0" : "") + (n % 60);
+}
+
+function pop(n){
+ var cols = ["#ffd166","#ff4d8d","#55dcf5","#39e6a3"];
+ for(var i = 0; i < n; i++){
+  var d = document.createElement("i");
+  d.className = "bit";
+  d.style.left = (Math.random() * 100) + "vw";
+  d.style.background = cols[i % 4];
+  document.body.appendChild(d);
+  (function(el){
+   setTimeout(function(){
+    if(el.parentNode) el.parentNode.removeChild(el);
+   }, 2500);
+  })(d);
+ }
+}
+
+function say(text){
+ return '<div class="say"><b>ZED · YOUR HOST</b><p>' + esc(text) + '</p></div>';
+}
+
+function card(icon, title, text){
+ return '<div class="card"><span class="f">' + icon + '</span><h3>' +
+  title + '</h3><p>' + text + '</p></div>';
+}
+
+function dots(n, total){
+ var h = '<div class="dots">';
+ for(var i = 0; i < total; i++){
+  h += '<i class="' + (i < n ? "on" : "") + '"></i>';
+ }
+ return h + '</div>';
+}
+
+function monsterCards(){
+ var keys = ["blob","zip","boo"];
+ var h = '<div class="grid">';
+ for(var i = 0; i < keys.length; i++){
+  var m = MON[keys[i]];
+  h += '<div class="card"><span class="f">' + m.icon + '</span><h3>' + m.name + '</h3>'
+   + '<p>Tall: <b>' + m.tall + ' m</b><br>Fast: <b>' + m.fast + ' km/h</b><br>'
+   + 'Cups: <b>' + m.cups + '</b><br>Scary: <b>' + m.scary + '/5</b></p></div>';
+ }
+ return h + '</div>';
+}
+
+/* ---------- views ---------- */
+
+function viewIntro(){
+ var h = '<div class="center"><h1>🎙️ The Crazy Show</h1>'
+  + '<p class="tiny">Storm Night Special</p></div>'
+  + '<div class="panel">'
+  + say("The monsters are ready and the show starts soon. Can you help me?")
+  + '<div class="grid">'
+  + card("🏁","1. Monster Games","Eight quick jobs with comparisons and too.")
+  + card("🚐","2. Storm Van","Pack the bag and solve four road problems.")
+  + card("🎤","3. Your Show","Write three short lines for the end.")
+  + '</div>';
+ if(S.msg) h += '<div class="msg ' + S.kind + '">' + esc(S.msg) + '</div>';
+ h += '<div class="row"><input type="text" id="nameIn" placeholder="Your name" value="'
+  + esc(S.name) + '">'
+  + '<button class="gold big" onclick="startShow()">Start the show</button></div>'
+  + '<p class="tiny">About 15 to 20 minutes. Your work is saved in this browser.</p>'
+  + '</div>';
+ return h;
+}
+
+function viewGames(){
+ var p = PLAYS[S.play];
+ var t = getT("p" + S.play);
+ var h = '<div class="tag">Round 1 · Monster Games · ' + (S.play + 1) + ' of ' + PLAYS.length + '</div>';
+ h += dots(S.play + (t.done ? 1 : 0), PLAYS.length);
+ h += say(t.done ? p.fact : p.say);
+ h += monsterCards();
+ h += '<div class="panel"><div class="tag">' + p.icon + ' ' + p.title
+  + (p.hard ? ' · a little harder' : '') + '</div>';
+ h += '<div class="q">' + esc(p.q) + '</div>';
+
+ if(p.type === "type"){
+  h += '<input type="text" id="ans" value="' + esc(t.text)
+   + '" placeholder="Type the missing words" autocomplete="off"'
+   + (t.done ? ' disabled' : '') + '>';
+ }else{
+  h += '<div class="opts">';
+  for(var i = 0; i < p.options.length; i++){
+   var cls = "opt";
+   if(t.done && i === p.answer) cls += " good";
+   if(!t.done && t.bad.indexOf(i) >= 0) cls += " bad";
+   var off = (t.done || t.bad.indexOf(i) >= 0) ? ' disabled' : '';
+   h += '<button class="' + cls + '" onclick="pickPlay(' + i + ')"' + off + '>'
+    + esc(p.options[i]) + '</button>';
+  }
+  h += '</div>';
+ }
+
+ if(S.msg) h += '<div class="msg ' + S.kind + '">' + esc(S.msg) + '</div>';
+
+ h += '<div class="row">';
+ if(t.done){
+  h += '<button class="gold big" onclick="nextPlay()">'
+   + (S.play < PLAYS.length - 1 ? 'Next game' : 'To the van') + '</button>';
+ }else{
+  if(p.type === "type") h += '<button class="primary" onclick="checkPlay()">Check</button>';
+  if(p.type === "type" && t.tries >= 3) h += '<button onclick="showPlay()">I am stuck, show me</button>';
+  h += '<span class="tiny">Tries: ' + t.tries + '</span>';
+ }
+ h += '</div></div>';
+ return h;
+}
+
+function bagKg(){
+ var total = 0;
+ for(var i = 0; i < S.bag.length; i++){
+  for(var j = 0; j < ITEMS.length; j++){
+   if(ITEMS[j].id === S.bag[i]) total += ITEMS[j].kg;
+  }
+ }
+ return total;
+}
+
+function viewPack(){
+ var t = getT("pack");
+ var kg = bagKg();
+ var h = '<div class="tag">Round 2 · Storm Van · Packing</div>';
+ h += say("We will meet a river, a locked gate and a dark cave. Take what you need. The bag holds 10 kg.");
+ h += '<div class="grid">';
+ for(var i = 0; i < ITEMS.length; i++){
+  var it = ITEMS[i];
+  var on = S.bag.indexOf(it.id) >= 0;
+  h += '<div class="card' + (on ? ' sel' : '') + '" onclick="toggleItem(' + i + ')" style="cursor:pointer">'
+   + '<span class="f">' + it.icon + '</span><h3>' + it.name
+   + ' <span class="tiny">' + it.kg + ' kg</span></h3>'
+   + '<p>' + (on ? 'In the bag' : 'Tap to take it') + '</p></div>';
+ }
+ h += '</div>';
+ h += '<div class="bar"><i class="' + (kg > 10 ? 'over' : '') + '" style="width:'
+  + Math.min(100, kg * 10) + '%"></i></div>';
+ h += '<b>Bag: ' + kg + ' / 10 kg</b>';
+ if(S.msg) h += '<div class="msg ' + S.kind + '">' + esc(S.msg) + '</div>';
+ h += '<div class="row"><button class="primary big" onclick="setOff()">Let us go</button>'
+  + '<span class="tiny">Tries: ' + t.tries + '</span></div>';
+ return h;
+}
+
+function viewRoute(){
+ var i = S.stage - 1;
+ var r = ROUTES[i];
+ var t = getT("r" + i);
+ var h = '<div class="tag">Round 2 · Problem ' + (i + 1) + ' of ' + ROUTES.length + '</div>';
+ h += say(t.done ? r.fact : r.say);
+ h += '<div class="panel"><div class="tag">' + r.icon + ' ' + r.title
+  + (r.hard ? ' · a little harder' : '') + '</div>';
+ h += '<div class="q">' + esc(r.q) + '</div>';
+
+ if(r.type === "type"){
+  h += '<input type="text" id="ans" value="' + esc(t.text)
+   + '" placeholder="Type the missing words" autocomplete="off"'
+   + (t.done ? ' disabled' : '') + '>';
+ }else{
+  h += '<div class="opts">';
+  for(var k = 0; k < r.options.length; k++){
+   var cls = "opt";
+   if(t.done && k === r.answer) cls += " good";
+   if(!t.done && t.bad.indexOf(k) >= 0) cls += " bad";
+   var off = (t.done || t.bad.indexOf(k) >= 0) ? ' disabled' : '';
+   h += '<button class="' + cls + '" onclick="pickRoute(' + k + ')"' + off + '>'
+    + esc(r.options[k]) + '</button>';
+  }
+  h += '</div>';
+ }
+
+ if(S.msg) h += '<div class="msg ' + S.kind + '">' + esc(S.msg) + '</div>';
+
+ h += '<div class="row">';
+ if(t.done){
+  h += '<button class="gold big" onclick="nextRoute()">'
+   + (i < ROUTES.length - 1 ? 'Keep driving' : 'Reach the studio') + '</button>';
+ }else{
+  if(r.type === "type") h += '<button class="primary" onclick="checkRoute()">Check</button>';
+  if(r.type === "type" && t.tries >= 3) h += '<button onclick="showRoute()">I am stuck, show me</button>';
+  h += '<span class="tiny">Tries: ' + t.tries + '</span>';
+ }
+ h += '</div></div>';
+ return h;
+}
+
+function viewArrived(){
+ return '<div class="panel center"><div style="font-size:3.4rem">🚐 🎤</div>'
+  + '<h2>You reached the studio.</h2>'
+  + say("We set off, turned back at the closed road, used up our petrol and looked up a word. We did not give up and we did not break down.")
+  + '<button class="gold big" onclick="goWrite()">Your show starts now</button></div>';
+}
+
+function viewVan(){
+ if(S.stage === 0) return viewPack();
+ if(S.stage <= ROUTES.length) return viewRoute();
+ return viewArrived();
+}
+
+function viewWrite(){
+ var h = '<div class="tag">Round 3 · Your Show</div>';
+ h += say("Last job. Write three short lines. Use the blue words if you need them. Press Check and I will show you where to look, but I will not change your words.");
+ h += '<div class="panel">';
+
+ for(var i = 0; i < WRITES.length; i++){
+  var w = WRITES[i];
+  var t = getT("w" + i);
+
+  h += '<div style="border-left:4px solid ' + (t.done ? '#39e6a3' : '#55dcf5')
+   + ';padding-left:12px;margin:16px 0">';
+  h += '<h3>' + esc(w.title) + '</h3>';
+  h += '<p class="tiny">' + esc(w.prompt) + '</p>';
+  h += '<div class="row" style="margin:6px 0">';
+  for(var j = 0; j < w.chips.length; j++){
+   h += '<span class="pill">' + esc(w.chips[j]) + '</span>';
+  }
+  h += '</div>';
+  h += '<textarea id="w' + i + '" oninput="setText(' + i + ',this.value)"'
+   + (t.done ? ' disabled' : '') + ' placeholder="Write here">' + esc(t.text) + '</textarea>';
+
+  if(!t.done && t.hints.length){
+   h += '<ul class="hints">';
+   for(var k = 0; k < t.hints.length; k++){
+    h += '<li>' + esc(t.hints[k]) + '</li>';
+   }
+   h += '</ul>';
+  }
+
+  if(t.done){
+   h += '<p class="tiny">' + (t.shown
+    ? 'Answer shown: ' + esc(t.shownText || '')
+    : 'Ready for the show.') + '</p>';
+  }else{
+   h += '<div class="row"><button class="primary" onclick="checkWrite(' + i + ')">Check line '
+    + (i + 1) + '</button>';
+   if(t.tries >= 3) h += '<button onclick="showWrite(' + i + ')">I am stuck, show me</button>';
+   h += '<span class="tiny">Tries: ' + t.tries + '</span></div>';
+  }
+  h += '</div>';
+ }
+
+ h += '<div class="row"><button class="gold big" onclick="finishShow()">Finish the show</button>'
+  + '<span class="tiny">You can finish even if a line is not ready.</span></div>';
+ h += '</div>';
+ return h;
+}
+
+function viewEnd(){
+ var all = getT("w0").done && getT("w1").done && getT("w2").done;
+ return '<div class="panel center"><div style="font-size:3.6rem">' + (all ? '🏆' : '🎤') + '</div>'
+  + '<div class="tag">The end</div>'
+  + '<h2>' + (all ? 'You saved the show, ' : 'Good try, ') + esc(S.name) + '.</h2>'
+  + '<p class="tiny">' + (all
+   ? 'The monsters are happy and the van is safe.'
+   : 'Send your report so your teacher can help with the last bit.') + '</p>'
+  + '<div style="font-size:2.2rem;font-weight:800;color:#ffd166">' + S.score + ' points</div>'
+  + '<p class="tiny">Time: ' + fmt(S.seconds) + '</p>'
+  + '<button class="gold big" onclick="openReport()">Send my report</button></div>';
+}
+
+function render(){
+ var who = document.getElementById("who");
+ if(who) who.textContent = S.name ? S.name : "Storm Night";
+ var sc = document.getElementById("score");
+ if(sc) sc.textContent = S.score;
+ var cl = document.getElementById("clock");
+ if(cl) cl.textContent = fmt(S.seconds);
+
+ var app = document.getElementById("app");
+ if(!app) return;
+
+ if(S.screen === "games") app.innerHTML = viewGames();
+ else if(S.screen === "van") app.innerHTML = viewVan();
+ else if(S.screen === "write") app.innerHTML = viewWrite();
+ else if(S.screen === "end") app.innerHTML = viewEnd();
+ else app.innerHTML = viewIntro();
+}
+
+/* ---------- round 1 actions ---------- */
+
+function startShow(){
+ var el = document.getElementById("nameIn");
+ var n = el ? el.value.trim() : "";
+ if(!n){
+  S.msg = "Please write your name first.";
+  S.kind = "bad";
+  render();
+  return;
+ }
+ S.name = n;
+ if(!S.started) S.started = new Date().toISOString();
+ S.screen = "games";
+ S.msg = "";
+ S.kind = "";
+ save();
+ render();
+}
+
+function pickPlay(i){
+ var p = PLAYS[S.play];
+ var t = getT("p" + S.play);
+ if(t.done || t.bad.indexOf(i) >= 0) return;
+ t.tries++;
+
+ if(i === p.answer){
+  t.done = true;
+  S.score += (t.tries === 1 ? 100 : 70);
+  S.msg = p.fact;
+  S.kind = "good";
+  pop(14);
+ }else{
+  t.wrong++;
+  t.bad.push(i);
+  S.msg = (t.tries >= 2 ? p.hint : "Not that one. Look at the cards and try again.");
+  S.kind = "bad";
+ }
+ save();
+ render();
+}
+
+function checkPlay(){
+ var p = PLAYS[S.play];
+ var t = getT("p" + S.play);
+ if(t.done) return;
+ var el = document.getElementById("ans");
+ t.text = el ? el.value : "";
+ t.tries++;
+
+ if(answerOK(p.answers, t.text)){
+  t.done = true;
+  S.score += (t.tries === 1 ? 100 : 70);
+  S.msg = p.fact;
+  S.kind = "good";
+  pop(16);
+ }else{
+  t.wrong++;
+  S.msg = (t.tries >= 2 ? p.hint : "Not yet. Check the spelling and try again.");
+  S.kind = "bad";
+ }
+ save();
+ render();
+}
+
+function showPlay(){
+ var p = PLAYS[S.play];
+ var t = getT("p" + S.play);
+ t.done = true;
+ t.shown = true;
+ t.shownText = p.answers[0];
+ S.msg = "Answer: " + p.answers[0];
+ S.kind = "good";
+ save();
+ render();
+}
+
+function nextPlay(){
+ S.msg = "";
+ S.kind = "";
+ if(S.play < PLAYS.length - 1) S.play++;
+ else S.screen = "van";
+ save();
+ render();
+ window.scrollTo(0, 0);
+}
+
+/* ---------- round 2 actions ---------- */
+
+function toggleItem(n){
+ var id = ITEMS[n].id;
+ var i = S.bag.indexOf(id);
+ if(i >= 0) S.bag.splice(i, 1);
+ else S.bag.push(id);
+ S.msg = "";
+ S.kind = "";
+ save();
+ render();
+}
+
+function setOff(){
+ var t = getT("pack");
+ t.tries++;
+
+ if(bagKg() > 10){
+  t.wrong++;
+  if(t.problems.indexOf("bag too heavy") < 0) t.problems.push("bag too heavy");
+  S.msg = "Your bag is too heavy. Take something out.";
+  S.kind = "bad";
+  save();
+  render();
+  return;
+ }
+
+ var missing = null;
+ if(S.bag.indexOf("boat") < 0) missing = ["boat", "Splash. You need something to cross the river."];
+ else if(S.bag.indexOf("key") < 0) missing = ["key", "Clang. The gate is locked. You need something for the lock."];
+ else if(S.bag.indexOf("torch") < 0) missing = ["torch", "It is dark in the cave. You need a light."];
+
+ if(missing){
+  t.wrong++;
+  var note = "needed the " + missing[0];
+  if(t.problems.indexOf(note) < 0) t.problems.push(note);
+  S.msg = missing[1];
+  S.kind = "bad";
+  save();
+  render();
+  return;
+ }
+
+ t.done = true;
+ S.score += (t.tries === 1 ? 120 : 80);
+ S.stage = 1;
+ S.msg = "";
+ S.kind = "";
+ save();
+ render();
+ pop(20);
+}
+
+function pickRoute(k){
+ var i = S.stage - 1;
+ var r = ROUTES[i];
+ var t = getT("r" + i);
+ if(t.done || t.bad.indexOf(k) >= 0) return;
+ t.tries++;
+
+ if(k === r.answer){
+  t.done = true;
+  S.score += (t.tries === 1 ? 100 : 70);
+  S.msg = r.fact;
+  S.kind = "good";
+  pop(14);
+ }else{
+  t.wrong++;
+  t.bad.push(k);
+  S.msg = (t.tries >= 2 ? r.hint : "Not that one. Think about the problem and try again.");
+  S.kind = "bad";
+ }
+ save();
+ render();
+}
+
+function checkRoute(){
+ var i = S.stage - 1;
+ var r = ROUTES[i];
+ var t = getT("r" + i);
+ if(t.done) return;
+ var el = document.getElementById("ans");
+ t.text = el ? el.value : "";
+ t.tries++;
+
+ if(answerOK(r.answers, t.text)){
+  t.done = true;
+  S.score += (t.tries === 1 ? 100 : 70);
+  S.msg = r.fact;
+  S.kind = "good";
+  pop(16);
+ }else{
+  t.wrong++;
+  S.msg = (t.tries >= 2 ? r.hint : "Not yet. Check the words and try again.");
+  S.kind = "bad";
+ }
+ save();
+ render();
+}
+
+function showRoute(){
+ var i = S.stage - 1;
+ var r = ROUTES[i];
+ var t = getT("r" + i);
+ t.done = true;
+ t.shown = true;
+ t.shownText = r.answers[0];
+ S.msg = "Answer: " + r.answers[0];
+ S.kind = "good";
+ save();
+ render();
+}
+
+function nextRoute(){
+ S.msg = "";
+ S.kind = "";
+ S.stage++;
+ save();
+ render();
+ window.scrollTo(0, 0);
+}
+
+function goWrite(){
+ S.screen = "write";
+ S.msg = "";
+ S.kind = "";
+ save();
+ render();
+ window.scrollTo(0, 0);
+}
+
+/* ---------- round 3 actions ---------- */
+
+function setText(n, val){
+ getT("w" + n).text = val;
+ save();
+}
+
+function checkWrite(n){
+ var t = getT("w" + n);
+ if(t.done) return;
+
+ var el = document.getElementById("w" + n);
+ if(el) t.text = el.value;
+
+ var text = String(t.text || "").trim();
+ var low = text.toLowerCase();
+ var flat = low.replace(/['\u2019]/g, "");
+ t.tries++;
+
+ var hints = [];
+
+ if(!text){
+  hints.push("Write something first.");
+ }else{
+  if(text.split(/\s+/).length < 3) hints.push("Write a little more, at least three words.");
+  if(!/^[A-Z"]/.test(text)) hints.push("Start with a capital letter.");
+  if(!/[.!?]$/.test(text)) hints.push("End with a full stop.");
+
+  if(n === 0){
+   if(low.indexOf("zip") < 0 || low.indexOf("boo") < 0){
+    hints.push("Use both names: Zip and Boo.");
+   }
+   if(low.indexOf("than") < 0 && !/as\s+\w+\s+as/.test(low)){
+    hints.push("Use than or as ... as to compare them.");
+   }
+   if(/more\s+fast/.test(low)) hints.push("Do not write more fast. Use the er form.");
+
+   var ok1 = /zip\s+is\s+faster\s+than\s+boo/.test(flat);
+   var ok2 = /boo\s+is\s+slower\s+than\s+zip/.test(flat);
+   var ok3 = /boo\s+(is\s+not|isnt)\s+as\s+fast\s+as\s+zip/.test(flat);
+   var ok4 = /zip\s+(is\s+not|isnt)\s+as\s+slow\s+as\s+boo/.test(flat);
+
+   if(!(ok1 || ok2 || ok3 || ok4)){
+    hints.push("Check the speeds. Zip is 40 km/h and Boo is 20 km/h. Who is faster?");
+   }
+  }
+
+  if(n === 1){
+   if(flat.indexOf("boo") < 0) hints.push("Say who wins: Boo.");
+   if(flat.indexOf("the scariest") < 0){
+    hints.push("Use the and the est form of scary. Change y to i.");
+   }
+   if(flat.indexOf("most scary") >= 0) hints.push("Do not use most scary here.");
+  }
+
+  if(n === 2){
+   if(flat.indexOf("too") < 0){
+    hints.push("Use the word too.");
+   }else{
+    var blobToo = /blob\s+is\s+too\s+(tall|big)/.test(flat);
+    var doorToo = /door\s+is\s+too\s+(small|low|short)/.test(flat);
+    if(!blobToo && !doorToo) hints.push("Say what is too tall or too big.");
+    if(/blob\s+is\s+too\s+short/.test(flat) || /door\s+is\s+too\s+tall/.test(flat)){
+     hints.push("Check the sizes. Blob is 3 m and the door is 2 m.");
+    }
+   }
+  }
+ }
+
+ t.hints = hints;
+
+ if(hints.length === 0){
+  t.done = true;
+  t.hints = [];
+  S.score += (t.tries === 1 ? 120 : 80);
+  S.msg = "Line " + (n + 1) + " is ready.";
+  S.kind = "good";
+  pop(18);
+ }else{
+  t.wrong++;
+  S.msg = "Look at the hints under your line.";
+  S.kind = "bad";
+ }
+ save();
+ render();
+}
+
+function showWrite(n){
+ var t = getT("w" + n);
+ t.done = true;
+ t.shown = true;
+ t.shownText = WRITE_ANSWERS[n];
+ t.hints = [];
+ save();
+ render();
+}
+
+function finishShow(){
+ var all = getT("w0").done && getT("w1").done && getT("w2").done;
+ if(!all && !confirm("One line is not ready. Finish the show anyway?")) return;
+ if(all && !S.bonus){
+  S.score += 100;
+  S.bonus = true;
+ }
+ S.screen = "end";
+ S.msg = "";
+ S.kind = "";
+ save();
+ render();
+ window.scrollTo(0, 0);
+}
+
+/* ---------- report ---------- */
+
+function buildReport(){
+ var L = [];
+ var focus = [];
+ var i, t;
+
+ L.push("THE CRAZY SHOW: STORM NIGHT - TEACHER REPORT");
+ L.push("Name: " + S.name);
+ L.push("Started: " + (S.started ? new Date(S.started).toLocaleString() : "-"));
+ L.push("Time: " + fmt(S.seconds));
+ L.push("Score: " + S.score);
+ L.push("");
+
+ L.push("1) MONSTER GAMES (comparatives, superlatives, too)");
+ for(i = 0; i < PLAYS.length; i++){
+  t = getT("p" + i);
+  L.push("  " + (i + 1) + ". " + PLAYS[i].title + " - tries: " + t.tries
+   + ", wrong: " + t.wrong + (t.done ? " (done)" : " (not done)")
+   + (t.shown ? " [ANSWER SHOWN]" : ""));
+  if(t.wrong >= 2 || t.shown) focus.push("Monster Games " + (i + 1) + ": " + PLAYS[i].title);
+ }
+ L.push("");
+
+ L.push("2) STORM VAN (packing puzzle, too, phrasal verbs)");
+ t = getT("pack");
+ L.push("  Packing - tries: " + t.tries + ", wrong: " + t.wrong
+  + (t.done ? " (solved)" : " (not solved)"));
+ L.push("  Packing problems: " + (t.problems.length ? t.problems.join("; ") : "none"));
+ if(t.wrong >= 2) focus.push("Packing the bag");
+ for(i = 0; i < ROUTES.length; i++){
+  t = getT("r" + i);
+  L.push("  Problem " + (i + 1) + ". " + ROUTES[i].title + " - tries: " + t.tries
+   + ", wrong: " + t.wrong + (t.done ? " (done)" : " (not done)")
+   + (t.shown ? " [ANSWER SHOWN]" : ""));
+  if(t.wrong >= 2 || t.shown) focus.push("Storm Van " + (i + 1) + ": " + ROUTES[i].title);
+ }
+ L.push("");
+
+ L.push("3) HER WRITING");
+ for(i = 0; i < WRITES.length; i++){
+  t = getT("w" + i);
+  L.push("  Line " + (i + 1) + " - " + WRITES[i].title);
+  L.push("    Tries: " + t.tries + ", wrong checks: " + t.wrong
+   + (t.done ? " (ready)" : " (needs feedback)")
+   + (t.shown ? " [ANSWER SHOWN]" : ""));
+  L.push("    Her text: " + (t.text ? t.text : "(nothing written)"));
+  if(t.hints.length) L.push("    Last hints: " + t.hints.join(" | "));
+  if(t.wrong >= 2 || t.shown) focus.push("Writing line " + (i + 1));
+ }
+ L.push("");
+
+ L.push("WHERE SHE NEEDED MORE TRIES");
+ L.push(focus.length ? focus.join("\n") : "No big problem areas.");
+
+ return L.join("\n");
+}
+
+function openReport(){
+ if(!S.name){
+  S.msg = "Write your name first.";
+  S.kind = "bad";
+  render();
+  return;
+ }
+ var box = document.getElementById("report");
+ if(box) box.value = buildReport();
+ var m = document.getElementById("modal");
+ if(m) m.classList.add("show");
+ var st = document.getElementById("copystat");
+ if(st) st.textContent = "";
+}
+
+function closeReport(){
+ var m = document.getElementById("modal");
+ if(m) m.classList.remove("show");
+}
+
+function copyReport(){
+ var box = document.getElementById("report");
+ var st = document.getElementById("copystat");
+ if(!box) return;
+ box.focus();
+ box.select();
+ var ok = false;
+ try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+ if(!ok && navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(box.value);
+  ok = true;
+ }
+ if(st) st.textContent = ok ? "Copied." : "Copy by hand: select the text and press Ctrl+C.";
+}
+
+function downloadReport(){
+ var blob = new Blob([buildReport()], {type:"text/plain"});
+ var a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = "crazy-show-report.txt";
+ document.body.appendChild(a);
+ a.click();
+ setTimeout(function(){
+  URL.revokeObjectURL(a.href);
+  if(a.parentNode) a.parentNode.removeChild(a);
+ }, 1000);
+}
+
+function resetAll(){
+ if(!confirm("Start again? This erases your work.")) return;
+ try{ localStorage.removeItem(KEY); }catch(e){}
+ S = {
+  name:"", started:"", seconds:0, score:0,
+  screen:"intro", play:0, bag:[], stage:0,
+  msg:"", kind:"", bonus:false, t:{}
+ };
+ save();
+ render();
+}
+
+/* ---------- errors and start ---------- */
+
+window.onerror = function(msg, src, line){
+ var b = document.getElementById("errbox");
+ if(b){
+  b.style.display = "block";
+  b.textContent = "Problem: " + msg + " (line " + line + ")";
+ }
+ return false;
+};
+
+document.addEventListener("keydown", function(e){
+ if(e.key !== "Enter") return;
+ if(!e.target || e.target.id !== "ans") return;
+ if(S.screen === "games") checkPlay();
+ else if(S.screen === "van" && S.stage > 0 && S.stage <= ROUTES.length) checkRoute();
+});
+
+var modal = document.getElementById("modal");
+if(modal){
+ modal.addEventListener("click", function(e){
+  if(e.target && e.target.id === "modal") closeReport();
+ });
+}
+
+setInterval(function(){
+ if(S.name && S.screen !== "intro" && S.screen !== "end" && !document.hidden){
+  S.seconds++;
+  var cl = document.getElementById("clock");
+  if(cl) cl.textContent = fmt(S.seconds);
+  if(S.seconds % 10 === 0) save();
+ }
+}, 1000);
+
+load();
+try{ render(); }catch(err){
+ var b = document.getElementById("errbox");
+ if(b){
+  b.style.display = "block";
+  b.textContent = "Problem: " + (err && err.message ? err.message : err);
+ }
+}
+</script>
+</body>
+</html>
