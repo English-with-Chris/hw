@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f3">
+<title>Семья и работа · 5–8 декабря</title>
+<style>
+:root{
+  --paper:#fbf9f3; --ink:#1f2a44; --muted:#6a7288; --line:#e3ded0;
+  --blue:#0e7490; --orange:#c2410c; --green:#0f766e; --pink:#ff4d6d;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font:17px/1.5 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink); background:var(--paper);
+  padding:0 0 calc(30px + env(safe-area-inset-bottom));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(50vw 26vh at 100% 0%, #e2f4f7 0%, rgba(226,244,247,0) 62%),
+    radial-gradient(50vw 26vh at 0% 100%, #fdeedd 0%, rgba(253,238,221,0) 62%);
+}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:14px 14px 0}
+
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand{font-weight:900;font-size:18px;letter-spacing:-.4px;line-height:1.15}
+.brand span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.calbtn{margin-left:auto;flex:0 0 auto;width:40px;height:40px;font-size:18px;
+  border:2px solid var(--ink);border-radius:11px;background:#fff;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);display:grid;place-items:center;padding:0}
+.calbtn:active{transform:translate(2px,2px);box-shadow:none}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px;margin:0 0 14px;
+  background:#fff;border:2px solid var(--ink);border-radius:13px;
+  box-shadow:3px 3px 0 var(--ink);scrollbar-width:none;position:sticky;top:6px;z-index:20}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font:inherit;font-weight:800;font-size:13.5px;border:2px solid transparent;
+  background:transparent;color:var(--muted);border-radius:9px;padding:8px 11px;cursor:pointer;
+  white-space:nowrap}
+.tab.on{background:var(--ink);color:#fff}
+
+.day{display:none}
+.day.on{display:block}
+h1{margin:0 0 4px;font-size:24px;letter-spacing:-.6px;line-height:1.15}
+.sub{margin:0 0 14px;color:var(--muted);font-size:14px;font-weight:600}
+
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;
+  margin:0 0 12px;box-shadow:3px 3px 0 var(--ink)}
+
+.rule{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.rule div{flex:1 1 140px;background:#fff;border:2px solid var(--ink);border-radius:12px;
+  padding:10px 12px;box-shadow:2px 2px 0 var(--ink)}
+.rule b{display:block;font-size:15px;margin-bottom:3px}
+.rule span{font-size:13.5px;color:var(--muted);font-weight:700}
+.rule .b b{color:var(--blue)}
+.rule .o b{color:var(--orange)}
+
+.ex{background:#fffbe8;border:2px dashed #e0b341;border-radius:12px;padding:11px 12px;
+  margin:0 0 14px}
+.ex i{display:block;font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.6px;
+  text-transform:uppercase;color:#a37200;margin-bottom:6px}
+.ex .ep{font-size:30px;line-height:1}
+.ex p{margin:6px 0 0;font-size:15px;font-weight:800}
+.ex small{display:block;margin-top:4px;font-size:13px;font-weight:700;color:#8a7440}
+
+.item{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:0 0 12px;
+  background:#fff;box-shadow:3px 3px 0 var(--ink);position:relative}
+.pic{font-size:44px;line-height:1;text-align:center;padding:10px 0 6px}
+.cap{margin:0 0 10px;text-align:center;font-size:13.5px;font-weight:800;color:var(--muted)}
+.sent{margin:0 0 12px;font-size:19px;font-weight:800;line-height:1.6;text-align:center}
+.slot{display:inline-block;min-width:66px;text-align:center;color:var(--blue);
+  border-bottom:3px solid currentColor;padding:0 6px}
+.slot.on{color:var(--green)}
+.opts{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.opt{font:inherit;font-size:19px;font-weight:900;padding:11px 20px;border:2px solid var(--ink);
+  border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .12s}
+.opt:active{transform:translate(2px,2px);box-shadow:none}
+.opt:disabled{cursor:default;box-shadow:none;background:#f2efe4;border-color:#c9c2ae;
+  color:#a8a294}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}
+  40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.shake{animation:shake .34s ease}
+
+.fb{margin:10px 0 0;font-size:14px;font-weight:700;line-height:1.5;border-radius:9px}
+.fb:empty{margin:0;padding:0;border:0}
+.fb.note{color:#7a5600;background:#fff8e1;border:2px solid #f1d98a;padding:8px 10px}
+.fb.rev{color:#312e81;background:#eef2ff;border:2px solid #c7d2fe;padding:8px 10px}
+.fb.ok{color:#0f766e;background:#effcf8;border:2px solid #9fe3d5;padding:8px 10px}
+
+.tw{margin-top:12px;border-top:2px dashed var(--line);padding-top:11px}
+.twl{margin:0 0 7px;font-size:13px;font-weight:900;color:#312e81}
+.tr{display:flex;gap:7px;align-items:center}
+.inp{flex:1;font:inherit;font-size:16px;font-weight:700;padding:10px 11px;
+  border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #d9f0f3}
+textarea.inp{min-height:56px;resize:vertical;line-height:1.4}
+.mini{font:inherit;font-size:14px;font-weight:900;border:2px solid var(--ink);background:#fff;
+  color:var(--ink);border-radius:9px;padding:9px 12px;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);flex:0 0 auto}
+.mini:active{transform:translate(1px,1px);box-shadow:none}
+.btn{display:block;width:100%;font:inherit;font-weight:900;font-size:16px;padding:13px;
+  border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;
+  cursor:pointer;box-shadow:3px 3px 0 rgba(31,42,68,.3);text-align:center;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.lite{background:#fff;color:var(--ink)}
+.btn.mt{margin-top:10px}
+.btn.quiz{background:var(--pink);border-color:#a8002a;box-shadow:3px 3px 0 #a8002a;
+  font-size:17px}
+
+.qrow{border:2px solid var(--ink);border-radius:13px;padding:12px;margin:0 0 10px;
+  background:#fffdf6;box-shadow:3px 3px 0 var(--ink);text-align:left;cursor:pointer;
+  font:inherit;font-size:17px;font-weight:800;color:var(--ink);width:100%;
+  line-height:1.45;display:block;position:relative;padding-left:44px}
+.qrow:active{transform:translate(2px,2px);box-shadow:none}
+.qrow .box{position:absolute;left:12px;top:13px;width:20px;height:20px;border:2px solid var(--ink);
+  border-radius:6px;background:#fff}
+.qrow.sel{background:#eef2ff;border-color:#4338ca;box-shadow:3px 3px 0 #4338ca}
+.qrow.sel .box{background:#4338ca;border-color:#4338ca}
+.qrow.sel .box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:13px;font-weight:900;line-height:1}
+.qrow.hit{background:#effcf8;border-color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.qrow.hit .box{background:var(--green);border-color:var(--green)}
+.qrow.hit .box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  color:#fff;font-size:13px;font-weight:900;line-height:1}
+.qrow.dim{opacity:.4}
+
+.fix{border:2px solid var(--ink);border-radius:13px;padding:12px;margin:0 0 10px;
+  background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.fix p{margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.5}
+
+.line{border:2px solid var(--ink);border-radius:13px;padding:12px;margin:0 0 11px;
+  background:#fffdf6;box-shadow:3px 3px 0 var(--ink)}
+.line .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  background:var(--blue);color:#fff;font-size:12px;font-weight:900;margin-right:7px;
+  vertical-align:1px}
+.line .qq{font-size:14.5px;font-weight:900;margin:0 0 2px;line-height:1.35}
+.line .rr{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.line .eg{font-size:12.5px;font-weight:700;color:#8a7440;margin:0 0 8px}
+
+.bank{background:#f4f1e6;border:2px solid var(--line);border-radius:11px;padding:10px;
+  margin:0 0 12px;font-size:14px;font-weight:800;line-height:1.9;color:#4a4a5a;text-align:center}
+.bank i{display:block;font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.6px;
+  text-transform:uppercase;color:#8a8a9a;margin-bottom:5px}
+
+.ltr{background:#fffdf6;border:2px solid var(--ink);border-radius:14px;padding:15px;
+  box-shadow:3px 3px 0 var(--ink);margin:0 0 12px}
+.ltr p{margin:0 0 11px;font-size:16.5px;font-weight:700;line-height:1.7}
+.ltr p:last-child{margin:0}
+.ls{border-radius:5px;padding:1px 2px;transition:background .25s,box-shadow .25s}
+.ls.hi{background:#ffe680;box-shadow:0 0 0 2px #e0b341}
+
+.tfrow{border:2px solid var(--ink);border-radius:13px;padding:11px 12px;margin:0 0 10px;
+  background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.tfq{font-size:16px;font-weight:800;margin:0 0 9px;line-height:1.45}
+.tfbtn{display:flex;gap:8px}
+.tfbtn button{flex:1;font:inherit;font-size:15px;font-weight:900;padding:10px;
+  border-radius:10px;border:2px solid var(--ink);background:#fff;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.tfbtn button:active{transform:translate(1px,1px);box-shadow:none}
+.tfbtn button.good{background:#effcf8;border-color:var(--green);color:var(--green);
+  box-shadow:2px 2px 0 var(--green)}
+.tfbtn button.miss{background:#fff1f2;border-color:#e11d48;color:#9f1239;
+  box-shadow:2px 2px 0 #e11d48}
+.tfbtn button[disabled]{cursor:default;opacity:.6}
+.tfbtn button.good[disabled],.tfbtn button.miss[disabled]{opacity:1}
+
+.remind{border:2px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 8px;
+  background:#fffdf6;font-size:15px;font-weight:800;line-height:1.4}
+
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:700;
+  background:#f7fdfb;border:2px solid var(--line);border-radius:11px;padding:11px;
+  margin-top:9px;cursor:pointer;color:#3c4f56;line-height:1.45}
+.chk input{width:20px;height:20px;accent-color:var(--blue);margin-top:1px;flex:0 0 auto}
+.chk i{font-style:normal;color:var(--muted);font-weight:600}
+
+.qzhead{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;
+  margin-bottom:4px}
+.qzstep{background:#ffe1e7;color:#9f1239;border-radius:6px;padding:3px 8px;
+  font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px}
+.setname{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 11px}
+.algo{background:#f4fbf9;border:2px dashed #b9dcd3;border-radius:12px;padding:12px;
+  margin-top:13px}
+.algo-t{font-size:13px;font-weight:900;margin:0 0 4px}
+.algo-p{margin:0 0 9px;font-size:13px;font-weight:700;color:#41615b;line-height:1.5}
+.srrow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 9px}
+.sr{border-radius:8px;border:1px solid var(--line);background:#fff;text-align:center;
+  padding:7px 2px;font-size:11.5px;font-weight:900;color:var(--muted);line-height:1.15}
+.sr span{display:block;font-size:9.5px;font-weight:800;color:#9db4ae;margin-top:2px}
+.sr.repeat{border-color:#ffb8a6;background:#fff1ec;color:#a33c17}
+.sr.okay{border-color:#a9d6cb;background:#eefaf6;color:var(--green)}
+.sr.hard,.sr.easy{opacity:.38}
+.rules{margin:0 0 8px;padding-left:17px;font-size:13px;line-height:1.55;color:#41615b;
+  font-weight:700}
+.rules li{margin-bottom:4px}
+.rules li.no{color:#a33c17;font-weight:800}
+.algowarn{margin:0;font-size:13px;font-weight:800;color:#41615b}
+
+.done{margin:0 0 18px}
+.dnote{margin:8px 0 0;font-size:12.5px;font-weight:800;color:var(--muted);text-align:center}
+
+footer{margin:16px 0 0;text-align:center;font-size:12.5px;color:var(--muted);font-weight:700;
+  line-height:1.9}
+footer button{font:inherit;font-size:12.5px;background:none;border:none;color:var(--muted);
+  text-decoration:underline;cursor:pointer;padding:4px;font-weight:800}
+
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;
+  justify-content:center;padding:16px;background:rgba(31,42,68,.62)}
+.modal.on{display:flex}
+.sheet{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:18px;
+  width:100%;max-width:460px;max-height:88vh;overflow:auto;
+  box-shadow:6px 6px 0 rgba(0,0,0,.28)}
+.sheet h2{margin:0 0 4px;font-size:21px;letter-spacing:-.4px}
+.sheet p{margin:0 0 13px;color:var(--muted);font-size:13px;font-weight:700}
+.sheet pre{white-space:pre-wrap;word-break:break-word;font:12px/1.55 ui-monospace,
+  SFMono-Regular,Menlo,Consolas,monospace;background:#fff;border:2px solid var(--line);
+  border-radius:10px;padding:11px;margin:0 0 11px;max-height:44vh;overflow:auto;color:#2b4640}
+.rowgap{display:flex;gap:8px}
+.rowgap .btn{flex:1}
+
+.daygrid{display:grid;gap:9px}
+.dbtn{font:inherit;text-align:left;border:2px solid var(--ink);background:#fff;
+  border-radius:13px;padding:12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);
+  color:var(--ink);display:flex;align-items:center;gap:11px;width:100%}
+.dbtn:active{transform:translate(2px,2px);box-shadow:none}
+.dbtn .de{font-size:26px;line-height:1;flex:0 0 auto}
+.dbtn .dt{flex:1;min-width:0}
+.dbtn b{display:block;font-size:15px}
+.dbtn small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.dbtn.today{background:#fff9e0}
+.dbtn.cur{border-color:var(--blue);box-shadow:3px 3px 0 var(--blue)}
+.dbtn .tg{flex:0 0 auto;font-size:9.5px;font-weight:900;letter-spacing:.6px;
+  text-transform:uppercase;background:var(--pink);color:#fff;border-radius:6px;
+  padding:3px 7px;white-space:nowrap}
+.dbtn .tg.cur2{background:var(--blue)}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);
+  background:var(--ink);color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;
+  font-weight:800;opacity:0;transition:opacity .2s,transform .2s;z-index:95;
+  pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Семья и работа
+      <span>5 — 8 декабря · 20 минут всего</span>
+    </div>
+    <button class="calbtn" id="calBtn" type="button" title="Выбрать день">📅</button>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- ДЕНЬ 1 -->
+  <section class="day" data-day="1">
+    <h1>Фотографии</h1>
+    <p class="sub">Смотри на фото. Нажми на слово.</p>
+
+    <div class="rule">
+      <div class="b"><b>Кто он?</b><span>is · are · isn't</span></div>
+      <div class="o"><b>Что он делает?</b><span>bakes · brings · plays</span></div>
+    </div>
+
+    <div class="ex">
+      <i>Пример</i>
+      <div class="ep">🧑‍🍳</div>
+      <p>My uncle <b>bakes</b> bread.</p>
+      <small>Дядя печёт хлеб. Он это делает.</small>
+    </div>
+
+    <div id="d1"></div>
+
+    <div class="card">
+      <p class="sub" style="margin:0 0 9px">Твоё предложение. Напиши про свою семью.</p>
+      <div class="bank"><i>слова</i>
+        my mum · my dad · my sister · my brother · is · are · kind · funny · clever ·
+        works · plays · cooks
+      </div>
+      <textarea class="inp" id="free" placeholder="My mum ..."></textarea>
+      <button class="btn lite mt" id="freeBtn" type="button">Проверить</button>
+      <p class="fb" id="freeFb"></p>
+    </div>
+
+    <div class="card quiz" data-quiz="1"></div>
+
+    <div class="done">
+      <button class="btn" data-done="1" type="button">Готово ✓</button>
+      <p class="dnote" data-note="1"></p>
+    </div>
+  </section>
+
+  <!-- ДЕНЬ 2 -->
+  <section class="day" data-day="2">
+    <h1>Сломанные предложения</h1>
+    <p class="sub">Восемь предложений. Четыре из них сломаны.</p>
+
+    <div class="card">
+      <p class="sub" style="margin:0 0 10px">Нажми на сломанные. В них потерялась одна буква.</p>
+      <div id="d2"></div>
+      <button class="btn mt" id="d2btn" type="button">Проверить</button>
+      <p class="fb" id="d2fb"></p>
+    </div>
+
+    <div id="d2fix"></div>
+
+    <div class="card quiz" data-quiz="2"></div>
+
+    <div class="done">
+      <button class="btn" data-done="2" type="button">Готово ✓</button>
+      <p class="dnote" data-note="2"></p>
+    </div>
+  </section>
+
+  <!-- ДЕНЬ 3 -->
+  <section class="day" data-day="3">
+    <h1>Мой друг</h1>
+    <p class="sub">Сначала напиши от руки в тетради. Потом напечатай здесь.</p>
+
+    <div class="card">
+      <p class="sub" style="margin:0 0 8px">Как зовут друга?</p>
+      <input class="inp" id="fname" placeholder="Dima">
+    </div>
+
+    <div class="bank"><i>слова</i>
+      ten · eleven · kind · funny · clever · quiet · friendly ·
+      gets up · plays · reads · watches · listens · football · music · books · TV
+    </div>
+
+    <div id="d3"></div>
+
+    <button class="btn" id="d3btn" type="button">Проверить</button>
+    <p class="fb" id="d3fb" style="margin-top:10px"></p>
+
+    <div class="card quiz" data-quiz="3"></div>
+
+    <div class="done" style="margin-top:14px">
+      <button class="btn" data-done="3" type="button">Готово ✓</button>
+      <p class="dnote" data-note="3"></p>
+    </div>
+  </section>
+
+  <!-- ДЕНЬ 4 -->
+  <section class="day" data-day="4">
+    <h1>Письмо от Димы</h1>
+    <p class="sub">Прочитай письмо. Потом скажи: верно или неверно.</p>
+
+    <div class="ltr" id="letter"></div>
+
+    <div class="card" style="padding:12px">
+      <p class="sub" style="margin:0 0 8px;font-size:12px;text-transform:uppercase;
+        letter-spacing:.5px;font-weight:900">слова в письме</p>
+      <div class="bank" style="margin:0;text-align:left;line-height:2">
+        hospital — больница<br>
+        toys — игрушки<br>
+        friendly — дружелюбный · kind — добрый<br>
+        driver — водитель
+      </div>
+    </div>
+
+    <div id="d4"></div>
+
+    <label class="chk" style="margin-bottom:14px">
+      <input type="checkbox" id="d4read">
+      <span>Я прочитала письмо вслух один раз.</span>
+    </label>
+
+    <div class="card quiz" data-quiz="4"></div>
+
+    <div class="done">
+      <button class="btn" data-done="4" type="button">Готово ✓</button>
+      <p class="dnote" data-note="4"></p>
+    </div>
+  </section>
+
+  <footer>
+    <button id="repBtn" type="button">Отчёт для учителя</button> ·
+    <button id="resetBtn" type="button">Сброс</button>
+  </footer>
+</div>
+
+<div class="modal" id="dayPick">
+  <div class="sheet">
+    <h2>Какой сегодня день?</h2>
+    <p>Выбери день. Потом нажми на него.</p>
+    <div class="daygrid" id="daygrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="repModal">
+  <div class="sheet">
+    <h2>Отчёт для учителя</h2>
+    <p>Скопируй или скачай.</p>
+    <pre id="repPre"></pre>
+    <div class="rowgap">
+      <button class="btn" id="repCopy" type="button">Скопировать</button>
+      <button class="btn lite" id="repDl" type="button">Скачать</button>
+    </div>
+    <div class="rowgap" style="margin-top:8px">
+      <button class="btn lite" id="repClose" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var KEY="sasha-family-dec-v7";
+var QUIZ_URL="https://quizlet.com/1238531450/massive-collection-of-vocabulary-sasha-flash-cards/";
+var QUIZ_NAME="Massive Collection of Vocabulary – Sasha";
+
+var BE=["am","is","are","isn't","aren't"];
+var BASE=["get","go","play","read","drink","eat","sing","work","walk","want","live","help",
+  "start","watch","wash","finish","listen","collect","ride","do","sleep","make","cook","like",
+  "love","drive","bake","bring","teach","have","brush","wake","come","run","swim","draw","write",
+  "speak","study","learn","tidy","feed","clean","visit","buy","dance","take","give","sit","meet",
+  "smile","laugh","jump","carry","sell","build","paint","count","wait","rest","open","close"];
+var NOVERB=["at","to","a","an","the","this","that","some","any"];
+
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){
+  return String(s).replace(/[&<>"]/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];
+  });
+}
+function norm(s){
+  return String(s||"").toLowerCase()
+    .replace(/[\u2019\u02bc']/g,"'")
+    .replace(/[.,!?;:"«»()]/g,"")
+    .replace(/\s+/g," ").trim();
+}
+function stem(w){
+  if(!w) return "";
+  if(BASE.indexOf(w)>=0) return w;
+  if(/ies$/.test(w)&&w.length>3){var a=w.slice(0,-3)+"y";if(BASE.indexOf(a)>=0) return a;}
+  if(/es$/.test(w)&&w.length>2){var b=w.slice(0,-2);if(BASE.indexOf(b)>=0) return b;}
+  if(/s$/.test(w)&&w.length>1){var c=w.slice(0,-1);if(BASE.indexOf(c)>=0) return c;}
+  return "";
+}
+
+/* ---------- state ---------- */
+var S={a:{},r:{},day:1};
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){
+    var p=JSON.parse(raw);
+    if(p&&typeof p==="object"){ S.a=p.a||{}; S.r=p.r||{}; S.day=p.day||1; }
+  }
+}catch(e){}
+function save(){
+  try{ localStorage.setItem(KEY,JSON.stringify({a:S.a,r:S.r,day:S.day})); }catch(e){}
+}
+function get(k){ var v=S.a[k]; return v===undefined||v===null?"":String(v); }
+function on(k){ return S.a[k]===true; }
+function set(k,v){ S.a[k]=v; save(); }
+function rec(k){
+  var r=S.r[k];
+  if(!r){ r={n:0,first:null,shown:false,tries:0}; S.r[k]=r; }
+  return r;
+}
+
+function toast(msg){
+  var t=$("#toast");
+  t.textContent=msg; t.classList.add("on");
+  clearTimeout(t._h);
+  t._h=setTimeout(function(){ t.classList.remove("on"); },2600);
+}
+function shake(el){
+  if(!el) return;
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+function shuffled(a,seed){
+  var out=a.slice(), x=seed*7919+37;
+  for(var i=out.length-1;i>0;i--){
+    x=(x*9301+49297)%233280;
+    var j=Math.floor(x/233280*(i+1));
+    var t=out[i]; out[i]=out[j]; out[j]=t;
+  }
+  return out;
+}
+
+/* ================= ДЕНЬ 1 ================= */
+var DAY1=[
+  {pic:"👩‍⚕️",cap:"тётя — медсестра",hint:"Моя тётя — медсестра.",
+   pre:"My aunt",post:"a nurse.",opts:["is","works"],ans:"is"},
+  {pic:"🧑‍🍳",cap:"дядя печёт хлеб",hint:"Мой дядя печёт хлеб.",
+   pre:"My uncle",post:"bread every morning.",opts:["is","bakes"],ans:"bakes"},
+  {pic:"👵‍👴",cap:"бабушка и дедушка добрые",hint:"Мои бабушка и дедушка добрые.",
+   pre:"My grandparents",post:"kind.",opts:["are","is","lives"],ans:"are"},
+  {pic:"😠",cap:"сосед не очень дружелюбный",hint:"Мой сосед не очень дружелюбный.",
+   pre:"My neighbour",post:"friendly.",opts:["isn't","doesn't"],ans:"isn't"},
+  {pic:"📮",cap:"почтальон приносит письма",hint:"Почтальон приносит письма.",
+   pre:"The postman",post:"letters.",opts:["is","brings"],ans:"brings"},
+  {pic:"🐕",cap:"кузен — ветеринар",hint:"Мой кузен — ветеринар.",
+   pre:"My cousin",post:"a vet.",opts:["works","is"],ans:"is"},
+  {pic:"👩‍🏫",cap:"мама — учительница",hint:"Моя мама — учительница.",
+   pre:"My mum",post:"a teacher.",opts:["is","teaches"],ans:"is"},
+  {pic:"⚽",cap:"брат играет в футбол",hint:"Мой брат играет в футбол.",
+   pre:"My brother",post:"football after school.",opts:["is","plays"],ans:"plays"}
+];
+
+function buildDay1(){
+  var host=$("#d1");
+  if(!host) return;
+  host.innerHTML="";
+
+  DAY1.forEach(function(it,i){
+    var k="d1_"+i;
+
+    var box=document.createElement("div");
+    box.className="item";
+
+    var pic=document.createElement("div");
+    pic.className="pic"; pic.textContent=it.pic;
+
+    var cap=document.createElement("p");
+    cap.className="cap"; cap.textContent=it.cap;
+
+    var sent=document.createElement("p");
+    sent.className="sent";
+    var slot=document.createElement("span");
+    slot.className="slot";
+    sent.appendChild(document.createTextNode(it.pre+" "));
+    sent.appendChild(slot);
+    sent.appendChild(document.createTextNode(" "+it.post));
+
+    var opts=document.createElement("div");
+    opts.className="opts";
+
+    var fb=document.createElement("p");
+    fb.className="fb";
+
+    var tw=document.createElement("div");
+    tw.className="tw";
+    var twl=document.createElement("p");
+    twl.className="twl"; twl.textContent="Напиши всё предложение.";
+    var tr=document.createElement("div");
+    tr.className="tr";
+    var ti=document.createElement("input");
+    ti.className="inp"; ti.autocomplete="off"; ti.spellcheck=false;
+    ti.placeholder=it.pre+" ... "+it.post;
+    var tk=document.createElement("button");
+    tk.type="button"; tk.className="mini"; tk.textContent="✓";
+    tr.appendChild(ti); tr.appendChild(tk);
+    var tfb=document.createElement("p");
+    tfb.className="fb";
+    tw.appendChild(twl); tw.appendChild(tr); tw.appendChild(tfb);
+
+    box.appendChild(pic);
+    box.appendChild(cap);
+    box.appendChild(sent);
+    box.appendChild(opts);
+    box.appendChild(fb);
+    box.appendChild(tw);
+    host.appendChild(box);
+
+    function full(){ return it.pre+" "+it.ans+" "+it.post; }
+    function solved(){ return get(k)==="ok"; }
+
+    function paint(){
+      var s=solved(), r=rec(k);
+      slot.className="slot"+((s||r.shown)?" on":"");
+      slot.textContent=(s||r.shown)?it.ans:"____";
+      tw.style.display=(r.shown&&!s)?"block":"none";
+      if(s||r.shown){
+        $$(".opt",opts).forEach(function(b){ b.disabled=true; });
+      }
+      if(s){
+        fb.className="fb ok";
+        fb.textContent="Верно ✓";
+      }
+    }
+
+    function reveal(){
+      var r=rec(k);
+      r.shown=true; save();
+      paint();
+      fb.className="fb rev";
+      fb.innerHTML="<b>"+esc(full())+"</b> — "+esc(it.hint)+
+        "<br>Напиши это предложение ниже.";
+      try{ ti.focus({preventScroll:true}); }catch(e){}
+    }
+
+    shuffled(it.opts,i+3).forEach(function(word){
+      var b=document.createElement("button");
+      b.type="button"; b.className="opt"; b.textContent=word;
+      b.addEventListener("click",function(){
+        var r=rec(k);
+        if(r.shown||solved()) return;
+        r.n++;
+        if(word===it.ans){
+          if(r.first===null) r.first=true;
+          save();
+          set(k,"ok");
+          paint();
+          refresh();
+        }else{
+          if(r.first===null) r.first=false;
+          save();
+          shake(box);
+          if(r.n>=2 && it.opts.length>2){
+            reveal();
+          }else{
+            fb.className="fb note";
+            fb.innerHTML=esc(it.hint)+"<br>Попробуй ещё раз.";
+          }
+          refresh();
+        }
+      });
+      opts.appendChild(b);
+    });
+
+    function checkTyped(){
+      if(norm(ti.value)===norm(full())){
+        var r=rec(k);
+        if(r.first===null) r.first=true;
+        save();
+        set(k,"ok");
+        paint();
+        tw.style.display="none";
+        refresh();
+      }else if(norm(ti.value)){
+        var r2=rec(k);
+        r2.tries=(r2.tries||0)+1;
+        r2.n++;
+        save();
+        shake(ti);
+        tfb.className="fb note";
+        tfb.innerHTML="Посмотри на предложение выше и напиши его точно.<br>Скопируй все слова.";
+        if(r2.tries>=3 && !$(".fillbtn",tr)){
+          var f=document.createElement("button");
+          f.type="button"; f.className="mini fillbtn"; f.textContent="Показать";
+          f.addEventListener("click",function(){ ti.value=full(); f.remove(); });
+          tr.appendChild(f);
+        }
+        refresh();
+      }
+    }
+    tk.addEventListener("click",checkTyped);
+    ti.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault(); checkTyped(); }
+    });
+
+    paint();
+    if(rec(k).shown && !solved()){
+      fb.className="fb rev";
+      fb.innerHTML="<b>"+esc(full())+"</b> — "+esc(it.hint)+
+        "<br>Напиши это предложение ниже.";
+    }
+  });
+
+  var f=$("#free");
+  f.value=get("freeText");
+  f.oninput=function(){ set("freeText",f.value); };
+  var ffb=$("#freeFb");
+  if(get("free")==="ok"){ ffb.className="fb ok"; ffb.textContent="Готово ✓"; }
+  $("#freeBtn").onclick=function(){
+    var t=f.value.trim();
+    if(!t){ ffb.className="fb"; ffb.textContent=""; return; }
+    var fl=flags(t);
+    set("free",fl.length?"":"ok");
+    if(!fl.length){
+      ffb.className="fb ok"; ffb.textContent="Хорошо ✓";
+    }else{
+      ffb.className="fb note";
+      ffb.innerHTML=fl.map(function(x){ return esc(MSG[x]); }).join("<br>");
+      shake(f);
+    }
+    refresh();
+  };
+}
+
+/* ---------- проверка предложения ---------- */
+var MSG={
+  who:"Начни с родственника или друга, а не с «I».",
+  short:"Слишком коротко. Нужно 3 слова или больше.",
+  long:"Слишком длинно. До 10 слов.",
+  both:"Здесь и is, и слово-действие. Оставь одно.",
+  noverb:"Нет слова-действия и нет is.",
+  nos:"Друг — это он или она. Посмотри на конец слова."
+};
+function verbTokens(w){
+  var out=[];
+  for(var i=0;i<w.length;i++){
+    if(!stem(w[i])) continue;
+    if(i>0 && NOVERB.indexOf(w[i-1])>=0) continue;
+    out.push(w[i]);
+  }
+  return out;
+}
+function flags(text){
+  var n=norm(text), w=n.split(" ").filter(Boolean), out=[];
+  if(!w.length) return out;
+  if(/^(i|we|you|they)\b/.test(n)) out.push("who");
+  if(w.length<3) out.push("short");
+  if(w.length>10) out.push("long");
+  var hasBe=w.some(function(x){ return BE.indexOf(x)>=0; });
+  var verbs=verbTokens(w);
+  if(hasBe && verbs.length) out.push("both");
+  if(!hasBe && !verbs.length) out.push("noverb");
+  if(verbs.length && !hasBe){
+    var marked=verbs.some(function(x){ return /(s|es)$/.test(x); });
+    if(!marked) out.push("nos");
+  }
+  return out;
+}
+
+/* ================= ДЕНЬ 2 ================= */
+var DAY2=[
+  {t:"Anna brushes her teeth after breakfast.",broken:false},
+  {t:"My sister walk to school every day.",broken:true,fix:"walks",
+   before:"My sister",after:"to school every day."},
+  {t:"The children play in the park.",broken:false},
+  {t:"My granny watch TV in the evening.",broken:true,fix:"watches",
+   before:"My granny",after:"TV in the evening."},
+  {t:"Tom gets up at seven.",broken:false},
+  {t:"My dad go to work at eight.",broken:true,fix:"goes",
+   before:"My dad",after:"to work at eight."},
+  {t:"My friends help my mum in the kitchen.",broken:false},
+  {t:"Our cat sleep on my bed.",broken:true,fix:"sleeps",
+   before:"Our cat",after:"on my bed."}
+];
+var BROKEN=0;
+DAY2.forEach(function(x){ if(x.broken) BROKEN++; });
+
+function buildDay2(){
+  var host=$("#d2");
+  if(!host) return;
+  host.innerHTML="";
+
+  var found=get("d2found")==="ok";
+
+  DAY2.forEach(function(it,i){
+    var sel=on("d2sel_"+i);
+    var b=document.createElement("button");
+    b.type="button";
+    if(found&&it.broken) b.className="qrow hit";
+    else if(found&&!it.broken) b.className="qrow dim";
+    else if(sel) b.className="qrow sel";
+    else b.className="qrow";
+    b.innerHTML='<span class="box"></span>'+esc(it.t);
+    b.addEventListener("click",function(){
+      if(found) return;
+      set("d2sel_"+i,!sel);
+      buildDay2();
+      restoreFound();
+    });
+    host.appendChild(b);
+  });
+
+  buildFix();
+  restoreFound();
+}
+
+function restoreFound(){
+  var fb=$("#d2fb");
+  if(!fb) return;
+  if(get("d2found")==="ok"){
+    fb.className="fb ok";
+    fb.textContent="Все четыре найдены ✓";
+  }
+}
+
+function buildFix(){
+  var host=$("#d2fix");
+  if(!host) return;
+  host.innerHTML="";
+  if(get("d2found")!=="ok") return;
+
+  var head=document.createElement("div");
+  head.className="card";
+  head.innerHTML='<p class="sub" style="margin:0 0 4px">Теперь напиши слово правильно.</p>'+
+    '<p class="sub" style="margin:0">Now write the missing letter.</p>';
+  host.appendChild(head);
+
+  DAY2.forEach(function(it,i){
+    if(!it.broken) return;
+    var k="d2f_"+i;
+    var done=get(k)==="ok";
+
+    var box=document.createElement("div");
+    box.className="fix";
+
+    var s=document.createElement("p");
+    s.appendChild(document.createTextNode(it.before+" "));
+    var slot=document.createElement("span");
+    slot.className="slot"+(done?" on":"");
+    slot.textContent=done?it.fix:"____";
+    s.appendChild(slot);
+    s.appendChild(document.createTextNode(" "+it.after));
+    box.appendChild(s);
+
+    var tr=document.createElement("div");
+    tr.className="tr";
+    var ti=document.createElement("input");
+    ti.className="inp"; ti.autocomplete="off"; ti.spellcheck=false;
+    ti.placeholder="слово";
+    var tk=document.createElement("button");
+    tk.type="button"; tk.className="mini"; tk.textContent="✓";
+    tr.appendChild(ti); tr.appendChild(tk);
+    box.appendChild(tr);
+
+    var fbp=document.createElement("p");
+    fbp.className="fb";
+    box.appendChild(fbp);
+
+    if(done){
+      ti.value=it.fix; ti.disabled=true;
+      fbp.className="fb ok"; fbp.textContent="Верно ✓";
+    }
+
+    function check(){
+      if(done) return;
+      var r=rec(k);
+      if(norm(ti.value)===norm(it.fix)){
+        r.n++;
+        if(r.first===null) r.first=true;
+        save();
+        set(k,"ok");
+        done=true;
+        slot.className="slot on";
+        slot.textContent=it.fix;
+        ti.disabled=true;
+        ti.value=it.fix;
+        fbp.className="fb ok"; fbp.textContent="Верно ✓";
+        refresh();
+      }else if(norm(ti.value)){
+        r.n++;
+        if(r.first===null) r.first=false;
+        save();
+        shake(ti);
+        if(r.n>=2){
+          r.shown=true; save();
+          slot.className="slot on";
+          slot.textContent=it.fix;
+          fbp.className="fb rev";
+          fbp.innerHTML="Правильно: <b>"+esc(it.fix)+"</b><br>Напиши это слово.";
+        }else{
+          fbp.className="fb note";
+          fbp.innerHTML="Ещё раз. Кто делает? Один человек — нужна буква в конце.";
+        }
+        refresh();
+      }
+    }
+    tk.addEventListener("click",check);
+    ti.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault(); check(); }
+    });
+
+    host.appendChild(box);
+  });
+}
+
+function verifyDay2(){
+  if(get("d2found")==="ok") return;
+  var right=0, wrong=[];
+  DAY2.forEach(function(it,i){
+    var sel=on("d2sel_"+i);
+    if(sel&&it.broken) right++;
+    if(sel&&!it.broken) wrong.push(i);
+  });
+
+  var all=rec("d2all");
+  all.n++;
+  if(all.first===null) all.first=(right===BROKEN&&wrong.length===0);
+  save();
+
+  if(right===BROKEN&&wrong.length===0){
+    set("d2found","ok");
+    buildDay2();
+    var fb=$("#d2fb");
+    fb.className="fb ok";
+    fb.textContent="Все четыре найдены ✓";
+    refresh();
+    return;
+  }
+
+  wrong.forEach(function(i){ set("d2sel_"+i,false); });
+  buildDay2();
+  var fb2=$("#d2fb");
+  fb2.className="fb note";
+  fb2.innerHTML=wrong.length
+    ? "Одно из них целое. Смотри внимательно.<br>Нашла: "+right+" из "+BROKEN+"."
+    : "Нашла: "+right+" из "+BROKEN+". Ищи дальше.";
+  shake($("#d2"));
+  refresh();
+}
+
+/* ================= ДЕНЬ 3 ================= */
+var DAY3=[
+  {q:"How old is your friend?",r:"Сколько лет другу?",
+   ex:"My friend Dima is ten."},
+  {q:"What is your friend like?",r:"Какой у друга характер?",
+   ex:"My friend is kind."},
+  {q:"What does your friend do in the morning?",r:"Что друг делает утром?",
+   ex:"My friend gets up at seven."},
+  {q:"What does your friend do after school?",r:"Что друг делает после школы?",
+   ex:"My friend plays football."},
+  {q:"What does your friend do in the evening?",r:"Что друг делает вечером?",
+   ex:"My friend reads books."}
+];
+
+function buildDay3(){
+  var host=$("#d3");
+  if(!host) return;
+  host.innerHTML="";
+  DAY3.forEach(function(it,i){
+    var k="d3_"+i;
+    var box=document.createElement("div");
+    box.className="line";
+
+    var q=document.createElement("p");
+    q.className="qq";
+    q.innerHTML='<span class="n">'+(i+1)+'</span>'+esc(it.q);
+
+    var r=document.createElement("p");
+    r.className="rr"; r.textContent=it.r;
+
+    var e=document.createElement("p");
+    e.className="eg"; e.textContent="Например: "+it.ex;
+
+    var ta=document.createElement("textarea");
+    ta.className="inp"; ta.spellcheck=false;
+    ta.placeholder="My friend ...";
+    ta.value=get(k);
+
+    var fb=document.createElement("p");
+    fb.className="fb";
+
+    box.appendChild(q); box.appendChild(r); box.appendChild(e);
+    box.appendChild(ta); box.appendChild(fb);
+    host.appendChild(box);
+
+    ta.addEventListener("input",function(){
+      set(k,ta.value);
+      paintLine(i);
+      refresh();
+    });
+    paintLine(i);
+  });
+}
+
+function paintLine(i){
+  var lines=$$("#d3 .line");
+  if(!lines[i]) return;
+  var fb=lines[i].querySelector(".fb");
+  var t=get("d3_"+i).trim();
+  if(!t){ fb.className="fb"; fb.textContent=""; return; }
+  var fl=flags(t);
+  if(fl.length){
+    fb.className="fb note";
+    fb.innerHTML=fl.map(function(x){ return esc(MSG[x]); }).join("<br>");
+  }else{
+    fb.className="fb ok";
+    fb.textContent="Хорошо ✓";
+  }
+}
+
+function checkDay3(){
+  var fb=$("#d3fb");
+  var empty=false, bad=0, i;
+  for(i=0;i<DAY3.length;i++){
+    if(!get("d3_"+i).trim()) empty=true;
+    paintLine(i);
+  }
+  for(i=0;i<DAY3.length;i++){
+    var t=get("d3_"+i).trim();
+    if(t&&flags(t).length) bad++;
+  }
+  if(empty){ fb.className="fb note"; fb.textContent="Напиши все предложения."; return; }
+  if(bad){ fb.className="fb note"; fb.textContent="Есть подсказка в "+bad+". Прочитай и поправь."; return; }
+  fb.className="fb ok"; fb.textContent="Все в порядке ✓";
+  refresh();
+}
+
+/* ================= ДЕНЬ 4 ================= */
+var LETTER=[
+  ["Hi!","I am Dima.","I am ten.","I live in Moscow with my mum, my dad and my little sister."],
+  ["My mum is a nurse.","She works in a big hospital.","My dad is a driver.","He drives a bus."],
+  ["My sister is only four.","She plays with her toys all day."],
+  ["I go to school at eight.","After school I play football with my friends.","In the evening I read books."],
+  ["My family is friendly and kind.","Write soon!"]
+];
+
+var TF=[
+  {q:"Dima is ten.",ans:true,find:"0-2",
+   hint:"Это в самом начале письма.",why:"В письме: I am ten."},
+  {q:"Dima's mum is a driver.",ans:false,find:"1-0",
+   hint:"Ищи в части про маму.",why:"Мама — медсестра. Водитель — это папа."},
+  {q:"Dima's dad drives a bus.",ans:true,find:"1-3",
+   hint:"Ищи в части про папу.",why:"В письме: He drives a bus."},
+  {q:"Dima's sister is ten, like Dima.",ans:false,find:"2-0",
+   hint:"Сколько лет сестре?",why:"Сестре четыре года, а не десять."},
+  {q:"Dima plays football in the evening.",ans:false,find:"3-1",
+   hint:"Когда он играет в футбол?",why:"В футбол он играет после школы. Вечером он читает."},
+  {q:"Dima's family is friendly.",ans:true,find:"4-0",
+   hint:"Ищи в самом конце письма.",why:"В письме: My family is friendly and kind."}
+];
+
+function buildLetter(){
+  var host=$("#letter");
+  if(!host) return;
+  host.innerHTML="";
+  LETTER.forEach(function(par,pi){
+    var pEl=document.createElement("p");
+    par.forEach(function(s,si){
+      var span=document.createElement("span");
+      span.className="ls";
+      span.setAttribute("data-k",pi+"-"+si);
+      span.textContent=s+" ";
+      pEl.appendChild(span);
+    });
+    host.appendChild(pEl);
+  });
+}
+
+function highlight(k){
+  $$(".ls").forEach(function(s){ s.classList.remove("hi"); });
+  if(!k) return;
+  var t=$('.ls[data-k="'+k+'"]');
+  if(t) t.classList.add("hi");
+}
+
+function buildDay4(){
+  buildLetter();
+
+  var host=$("#d4");
+  if(!host) return;
+  host.innerHTML="";
+
+  TF.forEach(function(it,i){
+    var k="d4_"+i;
+    var r=rec(k);
+    var done=get(k)==="ok";
+
+    var row=document.createElement("div");
+    row.className="tfrow";
+
+    var q=document.createElement("p");
+    q.className="tfq"; q.textContent=(i+1)+". "+it.q;
+
+    var btnrow=document.createElement("div");
+    btnrow.className="tfbtn";
+
+    var fb=document.createElement("p");
+    fb.className="fb";
+
+    row.appendChild(q);
+    row.appendChild(btnrow);
+    row.appendChild(fb);
+
+    [["верно",true],["неверно",false]].forEach(function(pair){
+      var b=document.createElement("button");
+      b.type="button";
+      b.textContent=pair[0];
+      b.setAttribute("data-v",pair[1]?"1":"0");
+      if(done || r.shown){
+        b.disabled=true;
+        if(pair[1]===it.ans) b.className="good";
+        else if(String(pair[1])===get("d4ans_"+i)) b.className="miss";
+      }else if(get("d4ans_"+i)===String(pair[1])){
+        b.className="miss";
+      }
+      b.addEventListener("click",function(){
+        if(get(k)==="ok"||rec(k).shown) return;
+        var rr=rec(k);
+        rr.n++;
+        set("d4ans_"+i,pair[1]?"1":"0");
+
+        if(pair[1]===it.ans){
+          if(rr.first===null) rr.first=true;
+          save();
+          set(k,"ok");
+          buildDay4();
+          var f=$("#d4 .tfrow:nth-child("+(i+1)+") .fb");
+          if(f){
+            f.className="fb ok";
+            f.textContent="Верно ✓ "+it.why;
+          }
+          highlight("");
+          refresh();
+        }else{
+          if(rr.first===null) rr.first=false;
+          save();
+          shake(row);
+          if(rr.n>=3){
+            rr.shown=true; save();
+            set(k,"ok");
+            buildDay4();
+            var f2=$("#d4 .tfrow:nth-child("+(i+1)+") .fb");
+            if(f2){
+              f2.className="fb rev";
+              f2.innerHTML="<b>"+(it.ans?"Верно":"Неверно")+"</b> — "+esc(it.why);
+            }
+            highlight(it.find);
+            refresh();
+          }else if(rr.n===2){
+            buildDay4();
+            var f3=$("#d4 .tfrow:nth-child("+(i+1)+") .fb");
+            if(f3){
+              f3.className="fb note";
+              f3.innerHTML=esc(it.hint)+"<br>Прочитай подчёркнутое в письме.";
+            }
+            highlight(it.find);
+            refresh();
+          }else{
+            buildDay4();
+            var f4=$("#d4 .tfrow:nth-child("+(i+1)+") .fb");
+            if(f4){
+              f4.className="fb note";
+              f4.textContent=it.hint;
+            }
+            refresh();
+          }
+        }
+      });
+      btnrow.appendChild(b);
+    });
+
+    host.appendChild(row);
+  });
+
+  var rd=$("#d4read");
+  rd.checked=on("d4read");
+  rd.onchange=function(){ set("d4read",rd.checked); };
+}
+
+/* ================= QUIZLET ================= */
+function buildQuizCards(){
+  $$("[data-quiz]").forEach(function(el){
+    var n=el.getAttribute("data-quiz");
+    el.innerHTML=
+      '<div class="qzhead"><span class="qzstep">Флешкарты</span>5 минут</div>'+
+      '<p class="setname">'+esc(QUIZ_NAME)+' · набор обновлён 5 декабря</p>'+
+      '<a class="btn quiz" href="'+QUIZ_URL+'" target="_blank" rel="noopener">'+
+        'Открыть Quizlet →</a>'+
+      '<div class="algo">'+
+        '<p class="algo-t">Режим: Spaced Repetition</p>'+
+        '<p class="algo-p">Quizlet сам решает, когда показать слово снова. '+
+          'Считать ничего не надо.</p>'+
+        '<p class="algo-t">Нажимай только две кнопки:</p>'+
+        '<div class="srrow">'+
+          '<div class="sr repeat">Repeat<span>не помню</span></div>'+
+          '<div class="sr hard">Hard<span>не нажимай</span></div>'+
+          '<div class="sr okay">Okay<span>помню</span></div>'+
+          '<div class="sr easy">Easy<span>не нажимай</span></div>'+
+        '</div>'+
+        '<ul class="rules">'+
+          '<li><b>Repeat</b> — не помнишь. Слово вернётся через минуту.</li>'+
+          '<li><b>Okay</b> — помнишь. Слово вернётся позже.</li>'+
+          '<li class="no">Hard и Easy не нажимай. Easy отправляет слово на много дней вперёд.</li>'+
+        '</ul>'+
+        '<p class="algowarn">Сомневаешься — жми Repeat. Это не штраф.</p>'+
+        '<p class="algowarn" style="margin-top:7px">Перед тем как перевернуть карточку, '+
+          'скажи слово вслух.</p>'+
+      '</div>'+
+      '<label class="chk"><input type="checkbox" data-fc="'+n+'">'+
+        '<span>Я прошла все карточки сегодня. <i>I did the cards today.</i></span></label>';
+
+    var cb=el.querySelector("[data-fc]");
+    cb.checked=on("fc_"+n);
+    cb.addEventListener("change",function(){
+      set("fc_"+n,cb.checked);
+      if(cb.checked) toast("Карточки сделаны ✓");
+    });
+  });
+}
+
+/* ================= навигация ================= */
+var DAYS=[
+  {n:1,tab:"Сб 5",dd:5,emoji:"📷",name:"Фотографии"},
+  {n:2,tab:"Вс 6",dd:6,emoji:"🔍",name:"Сломанные предложения"},
+  {n:3,tab:"Пн 7",dd:7,emoji:"✍️",name:"Мой друг"},
+  {n:4,tab:"Вт 8",dd:8,emoji:"✉️",name:"Письмо от Димы"}
+];
+
+(function buildTabs(){
+  var host=$("#tabs");
+  DAYS.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button"; b.className="tab";
+    b.setAttribute("data-day",d.n);
+    b.textContent=d.tab;
+    b.addEventListener("click",function(){ goDay(d.n); });
+    host.appendChild(b);
+  });
+})();
+
+function todayNum(){
+  var now=new Date();
+  if(now.getFullYear()!==2026||now.getMonth()!==11) return 0;
+  var day=now.getDate(), hit=0;
+  DAYS.forEach(function(d){ if(d.dd===day) hit=d.n; });
+  return hit;
+}
+
+function buildDayPick(){
+  var grid=$("#daygrid");
+  if(!grid) return;
+  grid.innerHTML="";
+  var t=todayNum();
+
+  DAYS.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="dbtn";
+    if(d.dd===t) b.className+=" today";
+    if(d.n===S.day) b.className+=" cur";
+
+    var tag="";
+    if(d.dd===t) tag='<span class="tg">сегодня</span>';
+    else if(d.n===S.day) tag='<span class="tg cur2">сейчас</span>';
+
+    b.innerHTML='<span class="de">'+d.emoji+'</span>'+
+      '<span class="dt"><b>'+d.dd+' декабря · '+d.tab+'</b>'+
+      '<small>'+esc(d.name)+'</small></span>'+tag;
+
+    b.addEventListener("click",function(){
+      goDay(d.n);
+      toast("День "+d.n+" открыт.");
+    });
+    grid.appendChild(b);
+  });
+}
+
+function openDayPick(){
+  buildDayPick();
+  $("#dayPick").classList.add("on");
+}
+function closeDayPick(){
+  $("#dayPick").classList.remove("on");
+}
+
+$("#calBtn").addEventListener("click",openDayPick);
+$("#dayPick").addEventListener("click",function(e){
+  if(e.target===this) closeDayPick();
+});
+
+function goDay(n){
+  if(!n) return;
+  S.day=n; save();
+  $$(".day").forEach(function(sec){
+    sec.classList.toggle("on",+sec.getAttribute("data-day")===n);
+  });
+  $$(".tab").forEach(function(b){
+    b.classList.toggle("on",+b.getAttribute("data-day")===n);
+  });
+  closeDayPick();
+  window.scrollTo(0,0);
+
+  if(n===1) buildDay1();
+  if(n===2) buildDay2();
+  if(n===3) buildDay3();
+  if(n===4) buildDay4();
+  refresh();
+}
+
+/* ================= прогресс ================= */
+function d1done(){
+  var c=0, i;
+  for(i=0;i<DAY1.length;i++){ if(get("d1_"+i)==="ok") c++; }
+  if(get("free")==="ok") c++;
+  return {c:c,t:DAY1.length+1};
+}
+function d2done(){
+  if(get("d2found")!=="ok") return {c:0,t:BROKEN};
+  var c=0, i;
+  for(i=0;i<DAY2.length;i++){ if(get("d2f_"+i)==="ok") c++; }
+  return {c:c,t:BROKEN};
+}
+function d3done(){
+  var c=0, i;
+  for(i=0;i<DAY3.length;i++){
+    var t=get("d3_"+i).trim();
+    if(t&&flags(t).length===0) c++;
+  }
+  return {c:c,t:DAY3.length};
+}
+function d4done(){
+  var c=0, i;
+  for(i=0;i<TF.length;i++){ if(get("d4_"+i)==="ok") c++; }
+  return {c:c,t:TF.length};
+}
+function refresh(){
+  var map={1:d1done(),2:d2done(),3:d3done(),4:d4done()};
+  $$("[data-note]").forEach(function(el){
+    var n=+el.getAttribute("data-note");
+    var v=map[n];
+    if(!v){ el.textContent=""; return; }
+    el.textContent="Готово: "+v.c+" из "+v.t;
+  });
+  $$("[data-done]").forEach(function(b){
+    var n=+b.getAttribute("data-done");
+    if(get("day"+n)==="ok"){
+      b.textContent="Готово ✓";
+      b.style.opacity=".7";
+      return;
+    }
+    b.style.opacity="1";
+    b.textContent="Готово ✓";
+  });
+}
+
+$$("[data-done]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var n=+b.getAttribute("data-done");
+    set("day"+n,"ok");
+    toast("День "+n+" отмечен.");
+    refresh();
+  });
+});
+
+/* ================= отметки ================= */
+(function bindChecks(){
+  var f=$("#fname");
+  f.value=get("fname");
+  f.oninput=function(){ set("fname",f.value); };
+})();
+
+$("#d2btn").addEventListener("click",verifyDay2);
+$("#d3btn").addEventListener("click",checkDay3);
+
+/* ================= отчёт ================= */
+function reportText(){
+  var L=[];
+  function line(s){ L.push(s===undefined?"":s); }
+  function ds(k){
+    var r=S.r[k];
+    if(!r||!r.n) return "";
+    var s=" · попыток "+r.n;
+    if(r.first===true) s+=" · с первой ✓";
+    else if(r.first===false) s+=" · с первой ✗";
+    if(r.shown) s+=" · ответ показан";
+    if(r.tries) s+=" · перепечатывала "+r.tries;
+    return s;
+  }
+
+  line("SASHA — 5–8 декабря · Семья и работа");
+  line("Домашка после урока 4, проверка на уроке 5");
+  line("Выгружено "+new Date().toLocaleString("ru-RU"));
+  L.push("");
+  line("=== ДЕНЬ 1 — ФОТО ===");
+  DAY1.forEach(function(it,i){
+    var k="d1_"+i;
+    line(" "+(i+1)+". "+it.pre+" "+it.ans+" "+it.post+" — "+
+      (get(k)==="ok"?"верно":"нет")+ds(k));
+  });
+  line(" Своё предложение: «"+(get("freeText")||"—")+"» "+
+    (get("free")==="ok"?"верно":"проверить"));
+  L.push("");
+  line("=== ДЕНЬ 2 — СЛОМАННЫЕ ===");
+  line(" Все четыре найдены: "+(get("d2found")==="ok"?"да":"нет")+ds("d2all"));
+  DAY2.forEach(function(it,i){
+    if(!it.broken) return;
+    line(" «"+it.t+"» → "+(get("d2f_"+i)==="ok"?"верно: "+it.fix:"нет")+ds("d2f_"+i));
+  });
+  L.push("");
+  line("=== ДЕНЬ 3 — МОЙ ДРУГ ===");
+  line(" имя: "+(get("fname")||"—"));
+  for(var i=0;i<DAY3.length;i++){
+    var t=get("d3_"+i).trim();
+    var fl=t?flags(t):["пусто"];
+    line(" "+(i+1)+". «"+(t||"—")+"» — "+(fl.length?fl.join(", "):"ок"));
+  }
+  L.push("");
+  line("=== ДЕНЬ 4 — ПИСЬМО, ВЕРНО / НЕВЕРНО ===");
+  line(" прочитала вслух: "+(on("d4read")?"да":"—"));
+  TF.forEach(function(it,i){
+    var k="d4_"+i;
+    var said=get("d4ans_"+i);
+    var label=said==="1"?"верно":"неверно";
+    line(" "+(i+1)+". «"+it.q+"» — правда: "+(it.ans?"верно":"неверно")+
+      " · она: "+(said?label:"—")+(get(k)==="ok"?" ✓":"")+ds(k));
+  });
+  L.push("");
+  line("=== QUIZLET ===");
+  for(var q=1;q<=4;q++) line(" день "+q+": "+(on("fc_"+q)?"сделала":"—"));
+  L.push("");
+  line("=== ОТМЕТКИ ===");
+  for(var d=1;d<=4;d++) line(" день "+d+": "+(get("day"+d)==="ok"?"готово":"—"));
+  L.push("");
+  line("Пусто после «попыток» значит, что до задания не дошли.");
+  return L.join("\n");
+}
+
+$("#repBtn").addEventListener("click",function(){
+  $("#repPre").textContent=reportText();
+  $("#repModal").classList.add("on");
+});
+$("#repClose").addEventListener("click",function(){
+  $("#repModal").classList.remove("on");
+});
+$("#repModal").addEventListener("click",function(e){
+  if(e.target===this) this.classList.remove("on");
+});
+$("#repCopy").addEventListener("click",function(){
+  var txt=$("#repPre").textContent;
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Скопировано"); }
+    catch(e){ toast("Выдели текст вручную"); }
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("Скопировано ✓"); },fallback);
+  }else fallback();
+});
+$("#repDl").addEventListener("click",function(){
+  var payload={
+    app:"Sasha — семья и работа",
+    window:"5–8 Dec 2026",
+    exportedAt:new Date().toISOString(),
+    answers:S.a, attempts:S.r, report:reportText()
+  };
+  try{
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url; a.download="sasha-family-work.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },700);
+    toast("Файл скачан");
+  }catch(e){ toast("Скачивание заблокировано"); }
+});
+$("#resetBtn").addEventListener("click",function(){
+  if(!window.confirm("Стереть все ответы?")) return;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  location.reload();
+});
+
+/* ================= старт ================= */
+buildQuizCards();
+goDay(S.day||1);
+setTimeout(openDayPick,60);
+})();
+</script>
+</body>
+</html>
