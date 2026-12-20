@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17153a">
+<meta name="description" content="Два дня самостоятельной практики английского с самопроверкой.">
+<title>Английский квест Саши · 20–21 декабря</title>
+<style>
+:root{
+  --night:#17153a;--night2:#302064;--paper:#fffaf2;--ink:#252040;
+  --muted:#706b83;--line:#e5dfd8;--pink:#ed4e84;--orange:#ef7540;
+  --green:#147e60;--greenbg:#e8faf3;--red:#a92e49;--redbg:#fff0f3;
+  --bluebg:#ebf5ff;--shadow:0 12px 30px rgba(34,24,77,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding-bottom:20px;background:var(--paper);color:var(--ink);
+  font:16px/1.5 ui-rounded,"Arial Rounded MT Bold",ui-sans-serif,
+  system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,
+textarea:focus-visible{outline:4px solid #ffd868;outline-offset:3px}
+.hero{
+  position:relative;overflow:hidden;color:#fff;padding:28px 18px 88px;
+  background:radial-gradient(circle at 80% 10%,#704bb6 0,transparent 38%),
+  linear-gradient(140deg,var(--night),var(--night2));
+}
+.hero:before,.hero:after{
+  content:"✦";position:absolute;color:#ffd972;opacity:.65;
+  animation:twinkle 2.8s ease-in-out infinite;
+}
+.hero:before{right:10%;top:28px;font-size:30px}
+.hero:after{left:7%;top:105px;font-size:18px;animation-delay:1s}
+.hero-inner{max-width:960px;margin:auto;position:relative;z-index:1}
+.eyebrow{margin:0 0 8px;letter-spacing:1.4px;font-size:12px;font-weight:900;color:#ffd972}
+h1{font-size:clamp(31px,6.6vw,54px);line-height:1.04;letter-spacing:-2px;margin:0 0 13px;max-width:780px}
+.hero p{max-width:740px;margin:0;color:#e2daff;font-weight:650}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.privacy,.calendar-open{
+  border:1px solid #75649e;border-radius:999px;padding:9px 13px;
+  background:#252047;color:#e5deff;font-size:13px;font-weight:850;
+}
+.calendar-open{border-color:#ffcf69;color:#302047;background:#ffdb80}
+.wrap{max-width:980px;margin:-58px auto 0;padding:0 14px 40px;position:relative;z-index:2}
+.quest-board{
+  background:#fff;border:2px solid var(--night);border-radius:24px;
+  padding:14px;box-shadow:5px 5px 0 var(--night),var(--shadow);
+}
+.day-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.day-tab{
+  border:2px solid var(--line);border-radius:15px;background:#f8f5f2;
+  color:var(--muted);padding:12px;text-align:left;font-weight:900;min-height:76px;
+}
+.day-tab span{display:block;font-size:12px}
+.day-tab b{display:block;font-size:16px;margin-top:3px;color:var(--ink)}
+.day-tab.active{background:var(--night);border-color:var(--night);color:#d7ceff}
+.day-tab.active b{color:#fff}
+.day-intro{display:flex;align-items:center;gap:14px;padding:5px 4px 15px}
+.day-icon{
+  font-size:36px;background:#fff1c9;width:60px;height:60px;display:grid;
+  place-items:center;border-radius:17px;flex:0 0 auto;
+}
+.day-intro h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.day-intro p{margin:0;color:var(--muted);font-size:14px;font-weight:700}
+.meter{height:12px;background:#ede8f0;border-radius:99px;overflow:hidden}
+.meter-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--orange),#ffc94a);transition:width .35s ease}
+.progress-label{font-size:12px;text-align:right;color:var(--muted);font-weight:900;margin:4px 0 14px}
+.mission-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mission-jump{
+  display:flex;align-items:center;gap:8px;background:#f8f6ff;border:1px solid #ded5fb;
+  color:#52427e;border-radius:12px;padding:9px;text-align:left;font-size:12px;font-weight:900;
+}
+.mission-jump span{font-size:20px}
+.mission-jump.done{background:var(--greenbg);border-color:#9ed9c4;color:var(--green)}
+main{margin-top:20px}
+.game{
+  scroll-margin-top:15px;background:#fff;border:2px solid var(--night);border-radius:22px;
+  margin:0 0 20px;box-shadow:4px 4px 0 var(--night);overflow:hidden;
+}
+.game-head{
+  padding:18px 18px 14px;display:flex;align-items:flex-start;gap:12px;
+  background:linear-gradient(135deg,#f1ecff,#fff5ed);border-bottom:1px solid #e4dcf7;
+}
+.game-head.forge{background:linear-gradient(135deg,#fff0d4,#ffe9df)}
+.game-head.booth{background:linear-gradient(135deg,#ffe7f0,#eee8ff)}
+.game-head.hunter{background:linear-gradient(135deg,#e8f8ff,#ecfbe9)}
+.game-head.lives{background:linear-gradient(135deg,#eaf7e4,#e6fbf4)}
+.game-badge{
+  height:48px;width:48px;display:grid;place-items:center;background:#fff;
+  border:2px solid var(--night);border-radius:14px;font-size:26px;
+  flex:0 0 auto;box-shadow:2px 2px 0 var(--night);
+}
+.game-title{flex:1;min-width:0}
+.game-kicker{margin:0 0 2px;letter-spacing:.6px;font-weight:900;font-size:11px;color:#72519c}
+.game h2{font-size:23px;margin:0;line-height:1.15;letter-spacing:-.5px}
+.game-tag{font-size:13px;font-weight:800;margin:6px 0 0;color:var(--muted)}
+.complete-tick{background:var(--green);color:#fff;padding:5px 9px;border-radius:99px;font-size:12px;font-weight:900;white-space:nowrap}
+.game-body{padding:18px}
+.game h3{margin:0 0 8px;font-size:19px;line-height:1.2}
+.game p{margin:0 0 12px}
+.instruction{color:var(--muted);font-size:14px;font-weight:650}
+.instruction strong{color:var(--ink)}
+.help-inline{display:flex;gap:10px;align-items:center;background:#eef5ff;border:2px solid #a9c9ec;border-radius:14px;padding:11px;margin-bottom:14px}
+.help-inline p{margin:0;flex:1;font-size:14px;font-weight:750;color:#34516f}
+.help-inline>span{font-size:28px;flex:0 0 auto}
+.checkline{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:800;background:#fff;padding:11px;border-radius:11px;border:1px solid #e9d7b8;cursor:pointer}
+.checkline input{width:21px;height:21px;margin:0;accent-color:var(--green);flex:0 0 auto}
+.btn{
+  border:2px solid var(--night);border-radius:12px;padding:11px 16px;
+  background:var(--night);color:#fff;font-weight:900;box-shadow:3px 3px 0 #66558e;min-height:46px;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #66558e}
+.btn.secondary{background:#fff;color:var(--night);box-shadow:2px 2px 0 var(--night)}
+.btn.orange{background:var(--orange)}
+.btn.pink{background:var(--pink)}
+.btn.full{width:100%;margin-top:12px}
+.text-btn{border:0;background:transparent;text-decoration:underline;color:var(--muted);font-weight:800;padding:8px}
+.play-zone{border:2px solid #e4def3;border-radius:17px;background:#fbf9ff;padding:16px;margin-bottom:12px}
+.pair-card{border:2px solid #d9cff0;border-radius:16px;background:#fff;padding:14px;margin-bottom:14px}
+.pair-card.locked,.hunt-row.locked{background:#f8fbf8;border-color:#b8ddce}
+.pair-title{font-weight:950;color:#56368b;margin-bottom:9px}
+.pair-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair-row{border:2px solid #e4dcf7;border-radius:14px;padding:12px;background:#fbf9ff;min-width:0}
+.pair-row.usually{border-color:#f0bd67;background:#fff9e9}
+.pair-row.now{border-color:#ef91be;background:#fff0f7}
+.pair-label{font-size:11px;font-weight:950;color:#796893;letter-spacing:.7px;margin-bottom:4px}
+.pair-prompt{font-size:18px;font-weight:950;margin:0 0 4px!important}
+.pair-scene{font-size:13px;font-weight:800;color:var(--muted);margin:0!important}
+.count{font-size:11px;letter-spacing:.7px;font-weight:950;color:#796893;margin-bottom:9px}
+.scene{
+  text-align:center;font-size:57px;letter-spacing:5px;line-height:1.2;padding:12px;
+  border-radius:14px;margin-bottom:14px;background:linear-gradient(150deg,#302457,#705390);
+  box-shadow:inset 0 0 0 2px #251944;
+}
+.subject{text-align:center;font-size:21px;font-weight:950;margin-bottom:14px!important}
+.field{display:block;margin:10px 0}
+.field>span{display:block;font-size:13px;font-weight:900;margin-bottom:6px}
+.input{
+  width:100%;border:2px solid #cbc3da;border-radius:11px;background:#fff;color:var(--ink);
+  min-height:49px;padding:11px 12px;font-weight:750;font-size:16px;resize:vertical;
+}
+.input:focus{border-color:#7357e8}
+.input.bad{border-color:#d45b74;background:var(--redbg)}
+.input::placeholder{color:#9b94a8;font-weight:600}
+textarea.input{line-height:1.45}
+.feedback{border-radius:12px;padding:11px 12px;font-size:14px;font-weight:750;margin-top:12px;overflow-wrap:anywhere}
+.feedback.try{background:#fff4df;border:2px solid #f1ca81;color:#7c4a11}
+.feedback.bad{background:var(--redbg);border:2px solid #eda7b6;color:var(--red)}
+.feedback.good{background:var(--greenbg);border:2px solid #93d5bd;color:#116e53}
+.feedback.model{background:var(--bluebg);border:2px solid #a8cef0;color:#204f83}
+.model-answer{font-weight:950}
+.hunt-row{border:2px solid #ded6e8;border-radius:14px;padding:13px;margin-bottom:11px;background:#fff}
+.hunt-sentence{font-size:17px;font-weight:900;margin-bottom:10px!important;overflow-wrap:anywhere}
+.repair-area{margin-top:10px;border-top:1px dashed #d3c7db;padding-top:10px}
+.self-check{border:2px solid #a8cef0;border-radius:17px;padding:15px;background:var(--bluebg);margin-top:14px}
+.self-check h3{color:#204f83;margin-bottom:8px}
+.self-check p{font-size:14px;font-weight:750}
+.answer-key{border:2px solid #d5a7bd;border-radius:17px;padding:15px;background:#fff0f6;margin-top:14px}
+.answer-key h3{color:#843457}
+.answer-key p{font-size:14px;font-weight:750}
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.model-part{border:2px solid;border-radius:12px;padding:11px;background:#fff;font-size:14px;font-weight:750}
+.model-part.routine{border-color:#e0a64e}
+.model-part.now{border-color:#e785b1}
+.model-part strong{display:block;margin-bottom:5px}
+.self-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.self-actions .btn{margin:0;font-size:14px}
+.saved-writing{background:#fff;border:2px dashed #b8a8ca;border-radius:12px;padding:11px;margin:10px 0;font-weight:750;white-space:pre-wrap;overflow-wrap:anywhere}
+.score-box{background:#232043;color:#fff;border-radius:15px;padding:14px;margin-top:14px}
+.score-box h3{color:#ffdb75}
+.score-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.score-cell{border:1px solid #5e547c;border-radius:10px;padding:9px;font-size:13px;font-weight:800}
+.score-cell b{display:block;font-size:22px;color:#fff}
+.free-sample{border:2px solid #bda7eb;border-radius:17px;padding:14px;background:linear-gradient(135deg,#f3edff,#fff1f6);margin-top:14px}
+.quiz-card{
+  background:linear-gradient(140deg,#28183c,#552044);border:2px solid #190e28;border-radius:22px;
+  color:#fff;padding:22px;box-shadow:4px 4px 0 #ea7fac;margin-bottom:18px;
+}
+.quiz-card h2{margin:0 0 8px}
+.quiz-card p{color:#efd8e7;font-weight:700}
+.quiz-card .btn{background:var(--pink);border-color:#fff;box-shadow:3px 3px 0 #8f294f;text-decoration:none;display:block;text-align:center;margin:12px 0 0}
+.new-only{display:inline-block;background:#ffcf57;color:#46220a;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:950;margin-bottom:9px}
+.big-win{text-align:center;padding:20px;border:2px solid #78bd88;border-radius:16px;background:linear-gradient(135deg,#e8fff4,#fff5cb);margin-bottom:14px}
+.big-win .win-icon{font-size:52px;display:block;animation:trophy .8s ease-in-out infinite alternate}
+.big-win h3{color:#146039}
+.big-win p{margin-bottom:0;font-weight:800;color:#476147}
+footer{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:12px 18px 25px}
+footer p{margin:0 0 8px}
+.modal{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,15,48,.75)}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--paper);border:3px solid var(--night);border-radius:22px;padding:20px;box-shadow:7px 7px 0 rgba(0,0,0,.3);position:relative}
+.sheet h2{margin:0 30px 8px 0;font-size:25px;line-height:1.15}
+.sheet p{font-weight:700;color:var(--muted)}
+.close-modal{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:2px solid var(--night);background:#fff;color:var(--night);font-size:20px;font-weight:950}
+.day-choice{display:block;width:100%;text-align:left;border:2px solid var(--night);border-radius:15px;background:#fff;padding:14px;margin-top:10px;box-shadow:3px 3px 0 var(--night);color:var(--ink)}
+.day-choice b{display:block;font-size:18px}
+.day-choice span{font-size:13px;font-weight:750;color:var(--muted)}
+.day-choice.sun{background:#fff3d6}
+.day-choice.mon{background:#f0eaff}
+#toast{position:fixed;z-index:190;left:50%;bottom:22px;transform:translate(-50%,15px);background:var(--night);color:#fff;border:2px solid #a993e8;border-radius:12px;padding:11px 16px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center;font-weight:850;box-shadow:var(--shadow)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#celebrate{position:fixed;inset:0;z-index:180;pointer-events:none;overflow:hidden}
+.cheer-pop{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);background:#fff4b8;border:3px solid #7b4a15;border-radius:20px;padding:18px 24px;text-align:center;font-size:23px;font-weight:950;color:#64350e;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:cheerPop 1.15s ease forwards;white-space:nowrap}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.65)}}
+@keyframes trophy{to{transform:scale(1.15) rotate(5deg)}}
+@keyframes cheerPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}}
+@media(max-width:700px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .day-tabs,.mission-list,.pair-rows,.score-grid,.model-grid,.self-actions{grid-template-columns:1fr}
+  .game-body{padding:14px}.game-head{padding:15px 13px;gap:9px}.game h2{font-size:21px}
+  .play-zone{padding:13px}.day-intro{gap:10px}.day-icon{width:48px;height:48px;font-size:28px}
+  .day-intro h2{font-size:19px}.day-tab{padding:9px}.day-tab b{font-size:14px}
+  .cheer-pop{font-size:18px;padding:15px 17px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important}.meter-fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">АНГЛИЙСКИЙ КВЕСТ САШИ · 20–21 ДЕКАБРЯ</p>
+    <h1>Пиши. Сравнивай. Исправляй сама!</h1>
+    <p>Сначала напиши ответ, а потом проверь себя. Свои объяснения сравнивай по смыслу: совпадать слово в слово с образцом не нужно. Все задания открыты сразу.</p>
+    <div class="hero-actions">
+      <div class="privacy">🔒 Ответы остаются только на этом устройстве</div>
+      <button class="calendar-open" id="openDays" type="button">📅 Выбрать день</button>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <section class="quest-board" aria-label="Выбор дня">
+    <div class="day-tabs">
+      <button class="day-tab" data-day="sun" type="button"><span>День 1 · Воскресенье 20</span><b>Правило и контраст ⚖️</b></button>
+      <button class="day-tab" data-day="mon" type="button"><span>День 2 · Понедельник 21</span><b>Repair и картинки 🖼️</b></button>
+    </div>
+    <div id="daySummary"></div>
+    <nav class="mission-list" id="missionList" aria-label="Задания"></nav>
+  </section>
+  <main id="dayContent"></main>
+</div>
+<footer>
+  <p>Вторник 22 декабря открывает Phase 2 и Unit 7: was/were. Здесь — работа по Unit 6.</p>
+  <p>Это самостоятельная работа с самопроверкой. Никакие ответы никому не отправляются.</p>
+  <button class="text-btn" id="resetBtn" type="button">Стереть прогресс на этом устройстве</button>
+</footer>
+<div class="modal open" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+  <div class="sheet">
+    <button class="close-modal" type="button" data-close-days aria-label="Закрыть">×</button>
+    <h2 id="dayModalTitle">Привет, Саша! 👋</h2>
+    <p>Какой день открываем? Любое задание можно открыть сразу.</p>
+    <button class="day-choice sun" type="button" data-pick-day="sun">
+      <b>⚖️ Воскресенье, 20 декабря</b>
+      <span>Своя формулировка правила, шесть пар, свободные предложения и письменная практика.</span>
+    </button>
+    <button class="day-choice mon" type="button" data-pick-day="mon">
+      <b>🛠️ Понедельник, 21 декабря</b>
+      <span>Найди слово и почини предложение, затем напиши четыре предложения по картинкам.</span>
+    </button>
+  </div>
+</div>
+<div id="celebrate" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+
+var KEY="sasha-homework-20-21-self-check-v3";
+var QUIZ_URL="https://quizlet.com/1238531450/massive-collection-of-vocabulary-sasha-flash-cards/";
+var DAYS=["sun","mon"];
+var S={day:"sun",logs:{}};
+try{
+  var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    S.day=DAYS.indexOf(saved.day)>=0?saved.day:"sun";
+    S.logs=saved.logs&&typeof saved.logs==="object"?saved.logs:{};
+  }
+}catch(e){}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(s,r){return(r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function norm(v){return String(v||"").toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?;:,"]/g,"").replace(/\s+/g," ").trim();}
+function sameSentence(v,model){return norm(v)===norm(model);}
+function blankLog(){return{text:"",shown:false,self:false,first:null,firstCorrect:null,last:null,attempts:0,retries:0,correct:false,final:null};}
+function logFor(task,id,field){
+  if(!S.logs[task])S.logs[task]={};
+  if(!S.logs[task][id])S.logs[task][id]={};
+  if(!S.logs[task][id][field])S.logs[task][id][field]=blankLog();
+  return S.logs[task][id][field];
+}
+function record(task,id,field,value,ok){
+  var l=logFor(task,id,field),retry=l.attempts>0;
+  if(l.first===null){l.first=value;l.firstCorrect=ok;}
+  l.last=value;l.attempts++;
+  if(retry)l.retries++;
+  if(ok){l.correct=true;l.final=value;}
+  save();return l;
+}
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.classList.remove("on");},2400);
+}
+function celebrate(msg){
+  var box=$("#celebrate");box.innerHTML='<div class="cheer-pop">'+esc(msg)+'</div>';
+  clearTimeout(box._timer);box._timer=setTimeout(function(){box.innerHTML="";},1250);
+}
+function firstScore(task,ids,field){var n=0;ids.forEach(function(id){if(logFor(task,id,field).firstCorrect)n++;});return n;}
+function retryScore(task,ids,fields){var n=0;ids.forEach(function(id){fields.forEach(function(f){n+=logFor(task,id,f).retries;});});return n;}
+function feedback(l,hint,answer){
+  if(l.correct)return '<div class="feedback good" role="status">Получилось! ✓</div>';
+  if(!l.attempts)return "";
+  if(l.attempts>=3&&answer)return '<div class="feedback model" role="alert">Сравни с образцом, а потом напиши правильный вариант:<br><span class="model-answer">'+esc(answer)+'</span></div>';
+  if(l.attempts===1)return '<div class="feedback bad" role="alert">Пока не так ❌ Попробуй ещё раз.</div>';
+  return '<div class="feedback try" role="alert">'+esc(hint||"Проверь ответ и попробуй снова.")+'</div>';
+}
+function paintFeedback(form,hint,answer,l,slotName){
+  var slot=slotName?form.querySelector('[data-slot="'+slotName+'"]'):form.querySelector(".fb-slot");
+  if(slot)slot.innerHTML=feedback(l,hint,answer);
+  var inp=slotName?form.querySelector('[name="'+slotName+'"]'):form.querySelector(".input");
+  if(inp)inp.classList.add("bad");
+}
+function win(title,text){return '<div class="big-win"><span class="win-icon">🏆</span><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></div>';}
+function head(icon,kicker,title,tag,cls,done){
+  return '<div class="game-head '+esc(cls||"")+'"><div class="game-badge">'+icon+'</div><div class="game-title"><p class="game-kicker">'+esc(kicker)+'</p><h2>'+esc(title)+'</h2><p class="game-tag">'+esc(tag)+'</p></div>'+(done?'<span class="complete-tick">Готово ✓</span>':"")+'</div>';
+}
+function taskSection(id,icon,kicker,title,tag,cls,done,body){return '<section class="game" id="game-'+id+'">'+head(icon,kicker,title,tag,cls,done)+'<div class="game-body">'+body+'</div></section>';}
+function scoreBox(title,rows){return '<div class="score-box"><h3>'+esc(title)+'</h3><div class="score-grid">'+rows.map(function(r){return '<div class="score-cell"><b>'+esc(r[0])+'</b>'+esc(r[1])+'</div>';}).join("")+'</div></div>';}
+function sentenceArea(id,name,value,bad,placeholder){return '<textarea class="input'+(bad?' bad':'')+'" id="'+id+'" name="'+name+'" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(placeholder)+'" required>'+esc(value||"")+'</textarea>';}
+function snapshotInputs(){var o={};$$("#dayContent .input").forEach(function(el){if(el.id&&el.value!=="")o[el.id]=el.value;});return o;}
+function restoreInputs(o){$$("#dayContent .input").forEach(function(el){if(el.id&&Object.prototype.hasOwnProperty.call(o,el.id)&&el.value==="")el.value=o[el.id];});}
+
+var pairs=[
+  {subject:"My dad",aContext:"in a shop · обычно",bContext:"at the moment",a:"My dad works in a shop.",b:"My dad is working at the moment."},
+  {subject:"My sister",aContext:"every day",bContext:"now",a:"My sister reads every day.",b:"My sister is reading now."},
+  {subject:"My cousin",aContext:"plays chess · обычно",bContext:"right now",a:"My cousin plays chess.",b:"My cousin is playing chess right now."},
+  {subject:"My uncle",aContext:"in a hospital · обычно",bContext:"now",a:"My uncle works in a hospital.",b:"My uncle is working now."},
+  {subject:"The vet",aContext:"helps animals · обычно",bContext:"with an animal now",a:"The vet helps animals.",b:"The vet is helping an animal now."},
+  {subject:"My mum",aContext:"dinner every evening",bContext:"dinner right now",a:"My mum cooks dinner every evening.",b:"My mum is cooking dinner right now."}
+];
+var pairIds=pairs.map(function(_,i){return String(i);});
+var sItems=[
+  {prompt:"My uncle · work · in a hospital",model:"My uncle works in a hospital."},
+  {prompt:"My sister · cook · dinner",model:"My sister cooks dinner."},
+  {prompt:"The vet · help · animals",model:"The vet helps animals."},
+  {prompt:"My cousins · play · chess",model:"My cousins play chess."},
+  {prompt:"My parents · read · books",model:"My parents read books."},
+  {prompt:"The children · draw · pictures",model:"The children draw pictures."}
+];
+var sIds=sItems.map(function(_,i){return String(i);});
+var repairs=[
+  {text:"My shoes is under the table.",wrong:"is",model:"My shoes are under the table.",wordHint:"Назови только слово, которое написано неправильно.",repairHint:"Перепиши всё предложение. Ничего не удаляй."},
+  {text:"Our neighbour collect old clocks.",wrong:"collect",model:"Our neighbour collects old clocks.",wordHint:"Назови только слово, которое нужно изменить.",repairHint:"Перепиши всё предложение и проверь изменённое слово."},
+  {text:"The man in the shop sharpen knives.",wrong:"sharpen",model:"The man in the shop sharpens knives.",wordHint:"Назови только слово, которое нужно изменить.",repairHint:"Перепиши всё предложение и проверь изменённое слово."},
+  {text:"My sister studing English.",wrong:"studing",model:"My sister is studying English.",wordHint:"Назови неправильно написанное в последней части слово.",repairHint:"Напиши полное предложение. Удаление нужной части не засчитывается."}
+];
+var repairIds=repairs.map(function(_,i){return String(i);});
+var pictures=[
+  {scene:"👩‍🍳",subject:"My mum",model:"My mum is cooking."},
+  {scene:"🧒🏃",subject:"The boy",model:"The boy is running."},
+  {scene:"🐈💤",subject:"The cat",model:"The cat is sleeping."},
+  {scene:"🧒🧒🏊",subject:"The children",model:"The children are swimming."}
+];
+var pictureIds=pictures.map(function(_,i){return String(i);});
+
+function ruleKey(){
+  return '<div class="model-grid">'+
+    '<div class="model-part routine"><strong>🔁 Обычно, регулярно, повторяется</strong>Например: every day, usually, on Sundays. Используем действие в обычной форме. Для he / she / it или одного человека добавляем <strong>-s</strong>: works, reads.</div>'+
+    '<div class="model-part now"><strong>⚡ Происходит сейчас</strong>Например: now, right now, at the moment. Используем <strong>am / is / are + действие с -ing</strong>: is working, are reading.</div>'+
+  '</div>';
+}
+function reasonKey(){
+  return '<p><strong>Как можно объяснить:</strong> в предложении A действие повторяется, поэтому используется обычная форма глагола; для одного человека нужна форма с -s. В предложении B действие происходит сейчас, поэтому нужны am / is / are и -ing.</p>';
+}
+function s1Done(){return logFor("rule","0","text").self;}
+function pairSentencesDone(i){return logFor("pairs",String(i),"a").correct&&logFor("pairs",String(i),"b").correct;}
+function pairDone(i){return pairSentencesDone(i)&&logFor("pairs",String(i),"reason").self;}
+function pairsDone(){return pairs.every(function(_,i){return pairDone(i);});}
+function freeDone(){return logFor("free","0","sample").self;}
+function s2Done(){return pairsDone()&&freeDone();}
+function s3Done(){return sItems.every(function(_,i){return logFor("sforms",String(i),"sentence").correct;});}
+function repairItemDone(i){return logFor("repair",String(i),"word").correct&&logFor("repair",String(i),"sentence").correct;}
+function m1Done(){return repairs.every(function(_,i){return repairItemDone(i);});}
+function m2Done(){return pictures.every(function(_,i){return logFor("pc",String(i),"sentence").correct;});}
+
+function renderS1(){
+  var l=logFor("rule","0","text"),body='<p class="instruction">Напиши <strong>одно предложение своими словами, без примеров</strong>: в чём разница между действием, которое повторяется, и действием, которое происходит сейчас. Сайт не оценивает твою формулировку. Ты сама сравнишь её по смыслу.</p>';
+  if(l.self){
+    body+=win("Rule Card готова!","Ты записала своё объяснение и сверила его по смыслу.")+'<div class="saved-writing">'+esc(l.text)+'</div>'+ruleKey();
+  }else if(!l.shown){
+    body+='<form data-game="rule"><label class="field"><span>Моё правило · одно предложение</span><textarea class="input" id="rule-text" name="answer" rows="3" autocomplete="off" spellcheck="false" placeholder="Напиши свою формулировку…" required>'+esc(l.text)+'</textarea></label><button class="btn orange full" type="submit">Написала — показать правило для самопроверки</button></form>';
+  }else{
+    body+='<div class="saved-writing"><strong>Моя формулировка:</strong><br>'+esc(l.text)+'</div>'+
+      '<div class="self-check"><h3>Теперь сравни по смыслу</h3>'+ruleKey()+
+      '<p>Слова могут быть другими. Важно, чтобы в твоём предложении было оба значения: <strong>повторяется</strong> и <strong>происходит сейчас</strong>. Одна только форма глагола — это ещё не объяснение правила.</p>'+
+      '<form data-game="rule-edit"><button class="btn secondary full" type="submit">Вернуться и дописать</button></form>'+
+      '<div class="self-actions"><button class="btn" type="button" data-rule-self="yes">У меня оба значения есть ✓</button><button class="btn secondary" type="button" data-rule-self="edit">Я хочу исправить формулировку</button></div></div>';
+  }
+  return taskSection("s1","📇","Воскресенье · Задание 1","Rule Card","Одно предложение без примеров → образец правила → твоя самопроверка","forge",s1Done(),body);
+}
+
+function pairPrompt(row,label,type){
+  return '<div class="pair-row '+type+'"><div class="pair-label">'+label+'</div><p class="pair-prompt">'+esc(row.subject)+'</p><p class="pair-scene">'+esc(type==="usually"?row.aContext:row.bContext)+'</p></div>';
+}
+function pairSentenceField(i,row,name,l){
+  if(l.correct)return '<div class="pair-row '+(name==="a"?"usually":"now")+'"><div class="feedback good">'+esc(name==="a"?row.a:row.b)+' ✓</div></div>';
+  var model=name==="a"?row.a:row.b;
+  return '<div class="pair-row"><label class="field"><span>'+(name==="a"?"A":"B")+' · всё предложение</span>'+sentenceArea("pair-"+name+"-"+i,name,l.attempts?l.last:"",l.attempts>0,"Всё предложение…")+'</label><div class="fb-slot" data-slot="'+name+'">'+feedback(l,"Проверь письменную форму и напиши предложение целиком.",model)+'</div></div>';
+}
+function pairReasonHtml(i,r){
+  if(r.self)return '<div class="feedback good">Объяснение записано и проверено по смыслу ✓<br>'+esc(r.text)+'</div>';
+  if(!r.shown){
+    return '<form data-game="pair-reason" data-id="'+i+'"><label class="field"><span>Одна строка своими словами: почему формы разные?</span><textarea class="input" id="pair-reason-'+i+'" name="answer" rows="2" autocomplete="off" spellcheck="false" placeholder="Моё объяснение…" required>'+esc(r.text)+'</textarea></label><button class="btn full" type="submit">Написала — сравнить с объяснением</button></form>';
+  }
+  return '<div class="saved-writing"><strong>Моё объяснение:</strong><br>'+esc(r.text)+'</div><div class="self-check"><h3>Сравни по смыслу</h3>'+reasonKey()+'<p>Совпадать слово в слово не нужно.</p><div class="self-actions"><button class="btn" type="button" data-reason-self="yes" data-id="'+i+'">Моё объяснение верно ✓</button><button class="btn secondary" type="button" data-reason-self="edit" data-id="'+i+'">Исправить</button></div></div>';
+}
+function pairHtml(i){
+  var p=pairs[i],a=logFor("pairs",String(i),"a"),b=logFor("pairs",String(i),"b"),r=logFor("pairs",String(i),"reason");
+  var h='<div class="pair-card '+(pairDone(i)?'locked':'')+'"><div class="pair-title">Пара '+(i+1)+' из 6 · одно действие, два контекста</div><div class="pair-rows">'+pairPrompt(p,"A · обычно","usually")+pairPrompt(p,"B · сейчас","now")+'</div>';
+  if(!a.correct||!b.correct){
+    h+='<form data-game="pair-sentences" data-id="'+i+'"><div class="pair-rows">'+pairSentenceField(i,p,"a",a)+pairSentenceField(i,p,"b",b)+'</div><button class="btn full" type="submit">Проверить оба предложения ⚖️</button></form>';
+  }else{
+    h+='<div class="feedback good">Оба предложения записаны ✓</div>'+pairReasonHtml(i,r);
+  }
+  return h+'</div>';
+}
+function renderFreeSample(){
+  var l=logFor("free","0","sample"),h='<div class="free-sample"><h3>Финал · два свободных предложения</h3>';
+  if(l.self){
+    return h+'<div class="feedback good">Свободный sample записан и проверен ✓</div><div class="saved-writing"><strong>Повторяется:</strong><br>'+esc(l.routine)+'<br><br><strong>Сейчас:</strong><br>'+esc(l.now)+'</div></div>';
+  }
+  if(!l.shown){
+    h+='<p class="instruction">Придумай сама: одно предложение о действии, которое повторяется, и одно о действии, которое происходит сейчас. Здесь нет готового ответа для совпадения — после записи появится самопроверка.</p><form data-game="free-sample"><label class="field"><span>Моё предложение о повторяющемся действии</span>'+sentenceArea("free-routine","routine",l.routine,false,"Моё предложение…")+'</label><label class="field"><span>Моё предложение о действии сейчас</span>'+sentenceArea("free-now","now",l.now,false,"Моё предложение…")+'</label><button class="btn pink full" type="submit">Написала — открыть самопроверку</button></form>';
+  }else{
+    h+='<div class="saved-writing"><strong>Повторяется:</strong><br>'+esc(l.routine)+'<br><br><strong>Сейчас:</strong><br>'+esc(l.now)+'</div><div class="answer-key"><h3>Проверь свои предложения сама</h3><div class="model-grid"><div class="model-part routine"><strong>Предложение о повторении</strong>Есть смысл повторяющегося действия. Для одного человека, he, she или it у действия есть <strong>-s</strong>. Для нескольких людей -s нет.</div><div class="model-part now"><strong>Предложение о действии сейчас</strong>Есть <strong>am / is / are</strong> и действие с <strong>-ing</strong>. Слова вроде now помогают передать смысл.</div></div><p>Пример одного и того же действия в двух контекстах:<br><strong>My brother watches TV on Fridays.</strong><br><strong>My brother is watching TV now.</strong></p><div class="self-actions"><button class="btn" type="button" data-free-self="yes">Я проверила: оба предложения верны ✓</button><button class="btn secondary" type="button" data-free-self="edit">Хочу исправить предложения</button></div></div>';
+  }
+  return h+'</div>';
+}
+function renderS2(){
+  var body='<p class="instruction">В каждой паре напиши <strong>оба полных предложения</strong>. Затем запиши одну строку причины своими словами и сравни её по смыслу. Здесь нет вариантов для выбора.</p>';
+  if(s2Done())body=win("Письменный контраст готов!","Шесть пар, объяснения и два свободных предложения записаны.")+scoreBox("Письменные предложения",[[firstScore("pairs",pairIds,"a")+firstScore("pairs",pairIds,"b")+" / 12","совпали с образцом с первой попытки"],[retryScore("pairs",pairIds,["a","b"]),"повторных попыток"]])+body;
+  pairs.forEach(function(_,i){body+=pairHtml(i);});
+  body+=renderFreeSample();
+  return taskSection("s2","🌗","Воскресенье · Задание 2","Шесть минимальных пар","Оба предложения + самопроверка причины; затем два свободных предложения","lives",s2Done(),body);
+}
+function renderS3(){
+  var body='<div class="help-inline"><span>✏️</span><p>Напиши по одному полному предложению. Здесь проверяется конкретная письменная форма: первые три предложения — про одного человека, последние три — про нескольких. Слова о времени добавлять не нужно.</p></div>';
+  if(s3Done())body=win("Шесть предложений готовы!","Ты написала три формы для одного человека и три для нескольких.")+scoreBox("Мои результаты",[[firstScore("sforms",sIds,"sentence")+" / 6","правильно с первой попытки"],[retryScore("sforms",sIds,["sentence"]),"повторных попыток"]])+body;
+  sItems.forEach(function(it,i){
+    var l=logFor("sforms",String(i),"sentence");
+    body+='<div class="play-zone"><div class="count">Предложение '+(i+1)+' из 6 · '+(i<3?"один человек":"несколько людей")+(l.correct?' · готово ✓':'')+'</div><p class="hunt-sentence">'+esc(it.prompt)+'</p>';
+    if(l.correct)body+='<div class="feedback good">'+esc(it.model)+' ✓</div>';
+    else body+='<form data-game="sform" data-id="'+i+'"><label class="field"><span>Всё предложение</span>'+sentenceArea("sform-answer-"+i,"answer",l.attempts?l.last:"",l.attempts>0,"Напиши предложение…")+'</label><div class="fb-slot">'+feedback(l,"Проверь действие в написанном предложении.",it.model)+'</div><button class="btn orange full" type="submit">Проверить ✏️</button></form>';
+    body+='</div>';
+  });
+  return taskSection("s3","✏️","Воскресенье · Задание 3","Шесть предложений","3 singular + 3 plural · свободный ввод · без временных маркеров","forge",s3Done(),body);
+}
+
+function repairRowHtml(i){
+  var it=repairs[i],w=logFor("repair",String(i),"word"),r=logFor("repair",String(i),"sentence");
+  var h='<div class="hunt-row '+(repairItemDone(i)?'locked':'')+'"><p class="hunt-sentence"><span class="count">'+(i+1)+'</span> '+esc(it.text)+'</p>';
+  if(!w.correct){
+    h+='<form data-game="repair-word" data-id="'+i+'"><label class="field"><span>Шаг 1 · Назови неправильное слово</span><input class="input'+(w.attempts?' bad':'')+'" id="repair-word-'+i+'" name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(w.attempts?w.last:"")+'" placeholder="Одно слово…" required></label><div class="fb-slot">'+feedback(w,it.wordHint,it.wrong)+'</div><button class="btn full" type="submit">Проверить слово 🔎</button></form>';
+  }else{
+    h+='<div class="feedback good">Неправильное слово: '+esc(it.wrong)+' ✓</div>';
+    if(!r.correct)h+='<div class="repair-area"><form data-game="repair-sentence" data-id="'+i+'"><label class="field"><span>Шаг 2 · Перепиши всё предложение правильно</span>'+sentenceArea("repair-sentence-"+i,"answer",r.attempts?r.last:"",r.attempts>0,"Всё исправленное предложение…")+'</label><div class="fb-slot">'+feedback(r,it.repairHint,it.model)+'</div><button class="btn orange full" type="submit">Проверить repair 🛠️</button></form></div>';
+    else h+='<div class="feedback good">Repair готов ✓<br>'+esc(it.model)+'</div>';
+  }
+  return h+'</div>';
+}
+function renderM1(){
+  var body='<p class="instruction">Два шага проверяются отдельно: <strong>назвать неправильное слово</strong> и <strong>переписать всё предложение</strong>. Удаление нужной части не засчитывается.</p>';
+  if(m1Done())body=win("Все четыре repair готовы!","Ты нашла неправильные слова и переписала каждое предложение.")+scoreBox("Две отдельные оценки",[[firstScore("repair",repairIds,"word")+" / 4","localisation с первой попытки"],[firstScore("repair",repairIds,"sentence")+" / 4","repair с первой попытки"]])+body;
+  repairs.forEach(function(_,i){body+=repairRowHtml(i);});
+  return taskSection("m1","🛠️","Понедельник · Задание 1","Localisation → repair","Четыре предложения · два отдельных результата · без cloze","hunter",m1Done(),body);
+}
+function renderM2(){
+  var body='<p class="instruction">Одна картинка — <strong>одно полное предложение</strong> о том, что происходит сейчас. Без фишек и вариантов для выбора.</p>';
+  if(m2Done())body=win("Четыре предложения готовы!","Unit 5 закрыт: это была короткая maintenance-запись по картинкам.")+scoreBox("Результат",[[firstScore("pc",pictureIds,"sentence")+" / 4","с первой попытки"],[retryScore("pc",pictureIds,["sentence"]),"повторных попыток"]])+body;
+  pictures.forEach(function(it,i){
+    var l=logFor("pc",String(i),"sentence");
+    body+='<div class="play-zone"><div class="count">Картинка '+(i+1)+' из 4'+(l.correct?' · готово ✓':'')+'</div><div class="scene" aria-label="Картинка действия">'+it.scene+'</div><p class="subject">'+esc(it.subject)+'</p>';
+    if(l.correct)body+='<div class="feedback good">'+esc(it.model)+' ✓</div>';
+    else body+='<form data-game="pc" data-id="'+i+'"><label class="field"><span>Что происходит на картинке? Всё предложение</span>'+sentenceArea("pc-answer-"+i,"answer",l.attempts?l.last:"",l.attempts>0,"Всё предложение…")+'</label><div class="fb-slot">'+feedback(l,"Проверь предложение целиком: ничего не пропущено и не удалено.",it.model)+'</div><button class="btn pink full" type="submit">Проверить 🖼️</button></form>';
+    body+='</div>';
+  });
+  return taskSection("m2","🖼️","Понедельник · Задание 2","Picture maintenance","Четыре полных предложения · Unit 5 закрыт","booth",m2Done(),body);
+}
+
+function renderQuiz(){
+  return '<section class="quiz-card" id="quizlet"><span class="new-only">QUIZLET · SPACED REPETITION</span><h2>Quizlet</h2><p>Открой набор и выбери режим <strong>Spaced Repetition</strong>.</p><a class="btn" href="'+QUIZ_URL+'" target="_blank" rel="noopener noreferrer">Открыть Quizlet →</a></section>';
+}
+
+var gameDefs={
+  sun:[{id:"s1",icon:"📇",name:"Rule Card",done:s1Done,render:renderS1},{id:"s2",icon:"🌗",name:"Шесть пар + sample",done:s2Done,render:renderS2},{id:"s3",icon:"✏️",name:"3 singular + 3 plural",done:s3Done,render:renderS3}],
+  mon:[{id:"m1",icon:"🛠️",name:"Localisation → repair",done:m1Done,render:renderM1},{id:"m2",icon:"🖼️",name:"Четыре картинки",done:m2Done,render:renderM2}]
+};
+var dayInfo={
+  sun:{icon:"⚖️",title:"Воскресенье, 20 декабря",sub:"Своя формулировка · письменный контраст · самопроверка"},
+  mon:{icon:"🛠️",title:"Понедельник, 21 декабря",sub:"Repair · четыре полных предложения по картинкам"}
+};
+function renderDay(){
+  $$(".day-tab").forEach(function(b){b.classList.toggle("active",b.dataset.day===S.day);b.setAttribute("aria-pressed",b.dataset.day===S.day?"true":"false");});
+  var defs=gameDefs[S.day],d=dayInfo[S.day],done=defs.filter(function(g){return g.done();}).length,pct=Math.round(done/defs.length*100);
+  $("#daySummary").innerHTML='<div class="day-intro"><div class="day-icon">'+d.icon+'</div><div><h2>'+esc(d.title)+'</h2><p>'+esc(d.sub)+'</p></div></div><div class="meter" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><div class="meter-fill" style="width:'+pct+'%"></div></div><p class="progress-label">Готово заданий: '+done+' из '+defs.length+'</p>';
+  $("#missionList").innerHTML=defs.map(function(g){return '<button type="button" class="mission-jump '+(g.done()?'done':'')+'" data-jump="'+g.id+'"><span>'+g.icon+'</span>'+esc(g.name)+(g.done()?' ✓':'')+'</button>';}).join("");
+  $("#dayContent").innerHTML=defs.map(function(g){return g.render();}).join("")+renderQuiz();
+}
+function rerender(focusId){
+  var y=window.scrollY,snap=snapshotInputs();renderDay();restoreInputs(snap);window.scrollTo(0,y);
+  if(focusId)requestAnimationFrame(function(){var el=document.getElementById(focusId);if(el){el.focus({preventScroll:true});window.scrollTo(0,y);}});
+}
+function chooseDay(day){S.day=day;save();renderDay();$("#dayModal").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});}
+
+$$(".day-tab").forEach(function(b){b.addEventListener("click",function(){chooseDay(b.dataset.day);});});
+$("#openDays").addEventListener("click",function(){$("#dayModal").classList.add("open");});
+$$("[data-pick-day]").forEach(function(b){b.addEventListener("click",function(){chooseDay(b.dataset.pickDay);});});
+$$("[data-close-days]").forEach(function(b){b.addEventListener("click",function(){$("#dayModal").classList.remove("open");});});
+$("#dayModal").addEventListener("click",function(e){if(e.target===this||e.target.closest("[data-close-days]"))this.classList.remove("open");});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#dayModal").classList.remove("open");});
+$("#missionList").addEventListener("click",function(e){var b=e.target.closest("[data-jump]");if(b){var target=$("#game-"+b.dataset.jump);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});}});
+
+$("#dayContent").addEventListener("click",function(e){
+  var ruleButton=e.target.closest("[data-rule-self]");
+  if(ruleButton){
+    var rl=logFor("rule","0","text");
+    if(ruleButton.dataset.ruleSelf==="yes"){
+      rl.self=true;save();celebrate("Ты сама проверила правило! 📇");rerender(null);
+    }else{
+      rl.shown=false;save();rerender("rule-text");
+    }
+    return;
+  }
+  var reasonButton=e.target.closest("[data-reason-self]");
+  if(reasonButton){
+    var pr=logFor("pairs",reasonButton.dataset.id,"reason");
+    if(reasonButton.dataset.reasonSelf==="yes"){
+      pr.self=true;save();celebrate("Объяснение проверено по смыслу! ⚖️");rerender(null);
+    }else{
+      pr.shown=false;save();rerender("pair-reason-"+reasonButton.dataset.id);
+    }
+    return;
+  }
+  var freeButton=e.target.closest("[data-free-self]");
+  if(freeButton){
+    var fl=logFor("free","0","sample");
+    if(freeButton.dataset.freeSelf==="yes"){
+      fl.self=true;save();celebrate("Свободные предложения проверены! ✏️");rerender(null);
+    }else{
+      fl.shown=false;save();rerender("free-routine");
+    }
+  }
+});
+
+$("#dayContent").addEventListener("submit",function(e){
+  var form=e.target.closest("form[data-game]");if(!form)return;
+  e.preventDefault();
+  var kind=form.dataset.game,id=form.dataset.id||"0",i=Number(id),data=new FormData(form),value=String(data.get("answer")||"");
+
+  if(kind==="rule"){
+    var rl=logFor("rule","0","text");rl.text=value.trim();rl.shown=true;save();rerender(null);return;
+  }
+  if(kind==="rule-edit"){
+    var re=logFor("rule","0","text");re.shown=false;save();rerender("rule-text");return;
+  }
+
+  if(kind==="pair-sentences"){
+    var p=pairs[i],la=logFor("pairs",id,"a"),lb=logFor("pairs",id,"b");
+    var va=String(data.get("a")||""),vb=String(data.get("b")||"");
+    var oka=la.correct||sameSentence(va,p.a),okb=lb.correct||sameSentence(vb,p.b);
+    if(!la.correct)record("pairs",id,"a",va,oka);
+    if(!lb.correct)record("pairs",id,"b",vb,okb);
+    if(oka&&okb){celebrate("Оба предложения готовы! ⚖️");rerender("pair-reason-"+id);return;}
+    if(oka||okb){rerender(!oka?"pair-a-"+id:"pair-b-"+id);return;}
+    var sa=form.querySelector('[data-slot="a"]'),sb=form.querySelector('[data-slot="b"]');
+    if(sa)sa.innerHTML=feedback(la,"Проверь письменную форму.",p.a);
+    if(sb)sb.innerHTML=feedback(lb,"Проверь письменную форму.",p.b);
+    form.querySelectorAll(".input").forEach(function(x){x.classList.add("bad");});return;
+  }
+
+  if(kind==="pair-reason"){
+    var pr=logFor("pairs",id,"reason");pr.text=value.trim();pr.shown=true;save();rerender(null);return;
+  }
+
+  if(kind==="free-sample"){
+    var fl=logFor("free","0","sample");
+    fl.routine=String(data.get("routine")||"").trim();fl.now=String(data.get("now")||"").trim();fl.shown=true;save();rerender(null);return;
+  }
+
+  if(kind==="sform"){
+    var si=sItems[i],sl=logFor("sforms",id,"sentence"),sok=sameSentence(value,si.model);record("sforms",id,"sentence",value,sok);
+    if(!sok){paintFeedback(form,"Проверь действие в написанном предложении.",si.model,sl);return;}
+    celebrate("Предложение готово! ✏️");
+    var sf=null;for(var x=0;x<sItems.length;x++){if(!logFor("sforms",String(x),"sentence").correct){sf="sform-answer-"+x;break;}}
+    rerender(sf);return;
+  }
+
+  if(kind==="repair-word"){
+    var ri=repairs[i],wl=logFor("repair",id,"word"),wok=norm(value)===norm(ri.wrong);record("repair",id,"word",value,wok);
+    if(!wok){paintFeedback(form,ri.wordHint,ri.wrong,wl);return;}
+    celebrate("Слово найдено! 🔎");rerender("repair-sentence-"+id);return;
+  }
+
+  if(kind==="repair-sentence"){
+    var ritem=repairs[i],rr=logFor("repair",id,"sentence"),rrok=sameSentence(value,ritem.model);record("repair",id,"sentence",value,rrok);
+    if(!rrok){paintFeedback(form,ritem.repairHint,ritem.model,rr);return;}
+    celebrate("Repair готов! 🛠️");
+    var rf=null;for(var y=0;y<repairs.length;y++){
+      if(!logFor("repair",String(y),"word").correct){rf="repair-word-"+y;break;}
+      if(!logFor("repair",String(y),"sentence").correct){rf="repair-sentence-"+y;break;}
+    }
+    rerender(rf||(m1Done()?"pc-answer-0":null));return;
+  }
+
+  if(kind==="pc"){
+    var pi=pictures[i],pl=logFor("pc",id,"sentence"),pok=sameSentence(value,pi.model);record("pc",id,"sentence",value,pok);
+    if(!pok){paintFeedback(form,"Проверь предложение целиком: ничего не пропущено и не удалено.",pi.model,pl);return;}
+    celebrate("Предложение готово! 🖼️");
+    var pf=null;for(var z=0;z<pictures.length;z++){if(!logFor("pc",String(z),"sentence").correct){pf="pc-answer-"+z;break;}}
+    rerender(pf);return;
+  }
+});
+
+$("#resetBtn").addEventListener("click",function(){if(!window.confirm("Стереть все ответы, попытки и прогресс на этом устройстве?"))return;try{localStorage.removeItem(KEY);}catch(e){}location.reload();});
+
+renderDay();
+$("#dayModal").classList.add("open");
+})();
+</script>
+</body>
+</html>
